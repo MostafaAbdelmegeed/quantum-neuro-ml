@@ -1,0 +1,203 @@
+{
+  "version": "abide-confirmation-v1",
+  "development": {
+    "cohort_policy": "abide-cpac-cc200-v1",
+    "dataset_sha256": "65e4243398a81058e5ec57b3654e571a2f71653328ac0fbdae05f4f0e7eb64b0",
+    "manifest_sha256": "02275091d0a8fe1edbbd27c39ef91b12f522f0fd683c09fb5e63eb5504869caa",
+    "subjects": 432,
+    "acquisition_groups": 7,
+    "experiment_config": "config/experiments-v2.json",
+    "experiment_config_canonical_sha256": "0b14df53f2e951da0450aaa2885f107f7db7d5086d2704a8c7f2d4d41a0eba5a"
+  },
+  "pool": {
+    "rule": "ABIDE I participants whose only cohort-v1 exclusion reason is site_below_minimum",
+    "metadata_sha256": "009f01a89697113e5375ded4fbcff4c85e89a4daa6d13e63c21ae5d57dda0865",
+    "min_timepoints": 100,
+    "scan_exclusions": "constant or non-finite ROI signal, or fewer than min_timepoints",
+    "site_size_rule": "none",
+    "expected": {
+      "subjects": 104,
+      "autism": 49,
+      "control": 55,
+      "by_acquisition_group": {
+        "CALTECH": [
+          0,
+          2
+        ],
+        "KKI": [
+          8,
+          20
+        ],
+        "MAX_MUN": [
+          2,
+          1
+        ],
+        "OHSU": [
+          11,
+          7
+        ],
+        "OLIN": [
+          11,
+          6
+        ],
+        "PITT": [
+          7,
+          4
+        ],
+        "SBL": [
+          1,
+          0
+        ],
+        "SDSU": [
+          8,
+          15
+        ],
+        "STANFORD": [
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "lock": {
+    "inner_splits": 3,
+    "inner_cv": "GroupKFold over all seven development acquisition groups",
+    "selection_metric": "balanced_accuracy",
+    "refit": "all 432 development participants with the selected hyperparameters",
+    "decision_threshold": "fixed: decision_function > 0, as in development"
+  },
+  "models": [
+    {"name": "full_edge_logistic", "representation": "raw", "family": "logistic", "dimensions": null, "seed": 42, "role": "primary"},
+    {"name": "raw_pca4_quantum_s42", "representation": "raw", "family": "quantum", "dimensions": 4, "seed": 42, "role": "key_secondary"},
+    {"name": "raw_pca4_logistic_s42", "representation": "raw", "family": "logistic", "dimensions": 4, "seed": 42, "role": "key_secondary"},
+    {"name": "raw_pca4_rbf_s42", "representation": "raw", "family": "rbf", "dimensions": 4, "seed": 42, "role": "key_secondary"},
+    {"name": "raw_pca4_laplacian_s42", "representation": "raw", "family": "laplacian", "dimensions": 4, "seed": 42, "role": "secondary"},
+    {"name": "raw_pca4_forest_s42", "representation": "raw", "family": "forest", "dimensions": 4, "seed": 42, "role": "secondary", "forest": {"n_estimators": 500, "max_depth": [2, 4, null], "min_samples_leaf": [1, 5, 10]}},
+    {"name": "raw_pca4_product_s42", "representation": "raw", "family": "product", "dimensions": 4, "seed": 42, "role": "secondary"},
+    {"name": "covariates_logistic", "representation": "covariates", "family": "logistic", "dimensions": null, "seed": 42, "role": "control"},
+    {"name": "residual_full_edge_logistic", "representation": "residual", "family": "logistic", "dimensions": null, "seed": 42, "role": "secondary"},
+    {"name": "residual_pca4_quantum_s42", "representation": "residual", "family": "quantum", "dimensions": 4, "seed": 42, "role": "secondary"},
+    {"name": "residual_pca4_logistic_s42", "representation": "residual", "family": "logistic", "dimensions": 4, "seed": 42, "role": "secondary"},
+    {"name": "raw_pca4_quantum_s137", "representation": "raw", "family": "quantum", "dimensions": 4, "seed": 137, "role": "sensitivity"},
+    {"name": "raw_pca4_logistic_s137", "representation": "raw", "family": "logistic", "dimensions": 4, "seed": 137, "role": "sensitivity"},
+    {"name": "raw_pca4_rbf_s137", "representation": "raw", "family": "rbf", "dimensions": 4, "seed": 137, "role": "sensitivity"},
+    {"name": "raw_pca4_quantum_s2026", "representation": "raw", "family": "quantum", "dimensions": 4, "seed": 2026, "role": "sensitivity"},
+    {"name": "raw_pca4_logistic_s2026", "representation": "raw", "family": "logistic", "dimensions": 4, "seed": 2026, "role": "sensitivity"},
+    {"name": "raw_pca4_rbf_s2026", "representation": "raw", "family": "rbf", "dimensions": 4, "seed": 2026, "role": "sensitivity"}
+  ],
+  "analysis": {
+    "primary_metric": "pooled balanced accuracy over all confirmation participants",
+    "bootstrap": "participant resampling stratified by diagnosis; percentile intervals",
+    "bootstrap_replicates": 10000,
+    "cluster_bootstrap_replicates": 2000,
+    "bootstrap_seed": 20261127,
+    "within_site_permutations": 10000,
+    "smallest_effect_of_interest_ba_points": 0.03,
+    "rope_half_width": 0.03,
+    "decision_rules": {
+      "h1_confirmed": "exact one-sided p < alpha AND lower bound of the conservative 95% interval > 0.5",
+      "h1_failed": "upper bound of the conservative 95% interval < h1_practical_floor",
+      "h1_practical_floor": 0.6,
+      "conservative_interval": "union of the class-stratified participant bootstrap and site-cluster bootstrap percentile intervals",
+      "paired_supported": "tested AND one-sided mid-p of the class-stratified exact McNemar test < alpha",
+      "paired_contradicts_development_effect": "tested AND upper bound of the paired stratified-bootstrap 95% interval < smallest_effect_of_interest_ba_points",
+      "paired_otherwise": "inconclusive_underpowered",
+      "gating": "a hypothesis is tested only if its gate is confirmed or supported"
+    },
+    "best_classical": {
+      "representation": "raw",
+      "dimensions": 4,
+      "seed": 42,
+      "families": [
+        "logistic",
+        "rbf",
+        "laplacian",
+        "forest"
+      ],
+      "selection": "highest inner-CV balanced accuracy on development data; ties by protocol order",
+      "geometric_difference_regularization": 0.001
+    },
+    "hypotheses": [
+      {
+        "id": "H1",
+        "test": "above_chance_exact",
+        "model": "full_edge_logistic",
+        "alpha": 0.025,
+        "gate": null,
+        "statement": "The locked full-edge logistic model has pooled balanced accuracy above 0.5"
+      },
+      {
+        "id": "H2",
+        "test": "paired_ba_exact",
+        "model": "raw_pca4_quantum_s42",
+        "comparator": "raw_pca4_logistic_s42",
+        "alpha": 0.025,
+        "gate": "H1",
+        "statement": "The locked PCA4 quantum kernel has higher pooled balanced accuracy than the matched PCA4 logistic model"
+      },
+      {
+        "id": "H3",
+        "test": "paired_ba_exact",
+        "model": "raw_pca4_quantum_s42",
+        "comparator": "best_classical",
+        "alpha": 0.025,
+        "gate": "H2",
+        "statement": "The locked PCA4 quantum kernel has higher pooled balanced accuracy than the best declared classical PCA4 model, chosen by inner CV before unblinding"
+      }
+    ],
+    "descriptive_pairs": [
+      [
+        "raw_pca4_quantum_s42",
+        "raw_pca4_logistic_s42"
+      ],
+      [
+        "raw_pca4_quantum_s42",
+        "raw_pca4_rbf_s42"
+      ],
+      [
+        "raw_pca4_quantum_s42",
+        "best_classical"
+      ],
+      [
+        "raw_pca4_quantum_s42",
+        "raw_pca4_product_s42"
+      ],
+      [
+        "full_edge_logistic",
+        "raw_pca4_quantum_s42"
+      ],
+      [
+        "full_edge_logistic",
+        "covariates_logistic"
+      ],
+      [
+        "full_edge_logistic",
+        "residual_full_edge_logistic"
+      ],
+      [
+        "residual_pca4_quantum_s42",
+        "residual_pca4_logistic_s42"
+      ],
+      [
+        "raw_pca4_quantum_s137",
+        "raw_pca4_logistic_s137"
+      ],
+      [
+        "raw_pca4_quantum_s2026",
+        "raw_pca4_logistic_s2026"
+      ]
+    ],
+    "shot_noise": {
+      "models": [
+        "raw_pca4_quantum_s42"
+      ],
+      "shots": [
+        100,
+        1000,
+        10000
+      ],
+      "repetitions": 50,
+      "seed": 20261127
+    }
+  }
+}
