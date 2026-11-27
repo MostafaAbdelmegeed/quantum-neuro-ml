@@ -1,12 +1,12 @@
 # Designing the locked confirmation study
 
-Research run 2026-11-27. Mode: academic, method comparison with design recommendations. This report feeds `docs/confirmation-protocol.md`.
+Literature review, 2026-11-27. It compares methods and sets out the design decisions behind `docs/confirmation-protocol.md`.
 
-## Direct answer
+## Summary
 
 A one-shot test of locked models on the 104 QC-passing ABIDE I participants from small sites counts as external evaluation under TRIPOD+AI and PROBAST+AI, because none of those participants informed development [1][2]. The data come from the same consortium and pipeline, so the test speaks to reproducibility more than to transportability [4][5]. The sample supports one confirmatory question. At about 50 per class, a balanced-accuracy (BA) interval is roughly ±9 points [10][CALC]. A test that the full-edge logistic model beats chance has 89 to 98% power if its true BA is 0.65 to 0.69 [CALC]. A test that the 4-qubit kernel beats its matched classical model by 5 points has only 10 to 24% power [CALC]. The quantum comparison therefore belongs in a gated, pre-registered estimation tier with explicit "supports / contradicts / inconclusive" rules. It should run alongside the controls the QML benchmarking literature asks for: an entanglement ablation, a declared set of tuned classical comparators, and Gram-matrix diagnostics [37][39][43].
 
-Screening: 55 logged queries returned 357 hits. We screened titles and abstracts of those hits, read 53 works in full or in abstract, and cite 46 of them here. A separate citation check found 74 of 86 claims fully supported, 11 partly supported and 1 wrong; all were corrected, and all 46 cited works were confirmed to exist with matching metadata. Several logged queries were exploratory web searches whose hit counts were not recorded, so 357 is a floor.
+The search ran 55 queries and returned 357 hits. We screened titles and abstracts of those hits, read 53 works in full or in abstract, and cite 46 of them here. A second pass checked every claim against its source and found 74 of 86 fully supported, 11 partly supported and 1 wrong. All 12 were corrected, and all 46 cited works were confirmed to exist with matching metadata. Some queries were exploratory web searches whose hit counts were not recorded, so 357 is a floor.
 
 ## 1. What kind of validation this is
 
@@ -64,7 +64,7 @@ Most cross-site results on ABIDE I fall between 60 and 71% accuracy. Nielsen et 
 
 The development estimate of 69.1% site-mean BA (site-mean AUROC 0.78; pooled BA 69.0%, pooled AUROC 0.76) sits at the top of that range. Traut et al. saw AUC fall by about 0.08 on a site added after their challenge and called the biomarkers "fragile in the face of dataset shifts" [27]. Abraham et al. found inter-site accuracy still rising at 690 training subjects [24], and Traut et al. found no plateau with sample size [28]. A reasonable expectation for the confirmation set is a pooled BA in the low-to-mid 60s, with a result above about 72% treated as a prompt to check for leakage.
 
-Two warnings carry over. Serra et al. found that harmonisation fitted on the whole dataset scored higher than training-only harmonisation, which they attribute to leakage [30]. The locked pipeline has no harmonisation step, and every scaler, PCA and residualiser is fitted on development data only. Second, Scheinost et al. note that "if a model fails to generalize to a novel dataset, it may not be because the model is invalid" [11]. Small sites differ in age range and scanner, so a drop does not by itself mean the development result was wrong.
+Two warnings carry over. First, Serra et al. found that harmonisation fitted on the whole dataset scored higher than training-only harmonisation, which they attribute to leakage [30]. The locked pipeline has no harmonisation step, and every scaler, PCA and residualiser is fitted on development data only. Second, Scheinost et al. note that "if a model fails to generalize to a novel dataset, it may not be because the model is invalid" [11]. Small sites differ in age range and scanner, so a drop does not by itself mean the development result was wrong.
 
 One of the first quantum studies on ABIDE with leave-site-out evaluation (the authors' phrase is "among the first") found mostly parity. Its 8-qubit kernels were statistically indistinguishable from an RBF kernel given the same 8 features (0.58 to 0.62 accuracy), while a trainable quantum kernel gained 0.064 AUC over its classical twin [31]. Under shot sampling, QSVM accuracy dropped to 0.593 only at 128 shots; 256 to 8,192 shots gave 0.622 to 0.643 [31]. It is an unreviewed preprint.
 
@@ -78,7 +78,7 @@ Bowles et al. also found that "removing entanglement from a quantum model often 
 
 Two 2026 preprints show how comparator choice creates or erases apparent advantage. In one, a +0.17 gap over a tuned RBF fell to +0.002 against a random forest, and a Laplacian kernel beat the Gaussian [43]. In the other, tuned tree ensembles matched or beat the quantum models [45]. Both are unreviewed (grade C). Schuld and Killoran question whether "beating" classical models should dominate QML research at all [40].
 
-Shot noise matters for hardware, not for the exact-simulation claim. Gentinetta et al. show finite-shot kernel estimation has "a major impact" on training complexity [41]. A small sensitivity analysis with binomially sampled test-kernel entries is cheap and shows how far the exact result is from anything runnable.
+Shot noise leaves the exact-simulation result untouched, but it decides whether the kernel could run on hardware. Gentinetta et al. show finite-shot kernel estimation has "a major impact" on training complexity [41]. A small sensitivity analysis with binomially sampled test-kernel entries is cheap and shows how far the exact result is from anything runnable.
 
 ## Recommendations adopted in the protocol
 
@@ -156,7 +156,6 @@ Grades: A top venue, B other peer-reviewed or strong preprint, C preprint withou
 43. Saad, Toufah, El Hafidi. Quantum kernels on breast data: concentration, surrogates, and two ways an advantage gets manufactured. arXiv:2611.32942v1, 2026. Grade C. "a product state with no entanglement and whose kernel is a classical shift-invariant product of cosines"; "Comparator choice and selection each produce effects larger than any quantum-classical difference we measured."
 44. Gil-Fuster E, Eisert J, Dunjko V. On the expressivity of embedding quantum kernels. Mach Learn Sci Technol 2024;5:025003. doi:10.1088/2632-2153/ad2f51. Grade A, abstract. Shift-invariant kernels are universal under efficient Fourier sampling.
 45. Gillani et al. How quantum is the advantage? A fair benchmark and attribution audit of QML for network intrusion detection. arXiv:2608.18155v1, 2026. Grade C, abstract. "Tuned classical models (Random Forest, XGBoost) match or exceed the quantum models."
-
 46. Rahman, Shojaee-Mend, Hatamikia. Multimodal connectome fusion via cross-attention for autism spectrum disorder classification using graph learning. arXiv:2603.15168v1, 2026. Grade C, abstract. Leave-site-out average cross-site accuracy 82.0%.
 
 [CALC] Simulations and closed-form calculations in `findings/confirmation-stats-calc.py`, output in `findings/calc-out.txt`.
