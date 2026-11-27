@@ -2,7 +2,7 @@
 
 **A cross-site benchmark of classical and quantum machine learning for functional brain connectivity.**
 
-[Results report](docs/overnight-results.md) · [Study protocol](docs/research-protocol.md) · [Reproduction guide](docs/reproduction.md) · [Data card](docs/data-card.md) · [Artifact audit](docs/results/artifact-audit.json)
+[Results report](docs/overnight-results.md) · [Held-out confirmation](docs/confirmation-results.md) · [Study protocol](docs/research-protocol.md) · [Reproduction guide](docs/reproduction.md) · [Data card](docs/data-card.md) · [Artifact audit](docs/results/artifact-audit.json)
 
 Do quantum feature maps or trainable quantum readouts improve classification when the test data come from an unseen acquisition group? This study compares them with classical models on the same folds and representations, using a screened ABIDE I resting-state fMRI cohort.
 
@@ -42,6 +42,20 @@ The edge co-variation follow-up groups connectivity edges by how their strengths
 ![Classification using four, eight and sixteen groups of co-varying connectivity edges, with classical and quantum readouts.](docs/figures/edge-covariation-modules.png)
 
 The best setting was the 16-group raw logistic model at 65.3%. The four-group quantum kernels were near chance. Signed group overlap across outer folds averaged only 30–42%, which limits biological interpretation: these are cohort-dependent statistical groupings. The [protocol](docs/covariation-protocol.md) and [stability summary](docs/results/covariation-stability.json) retain the full comparison.
+
+## Held-out confirmation
+
+After the benchmark, 17 models were locked and scored once on ABIDE I participants that cohort v1 had excluded only for small site size. The [protocol](docs/confirmation-protocol.md) was committed before any of those scans were downloaded. Of 104 eligible participants, 83 passed the frozen scan rules; all OHSU scans were too short.
+
+| Locked model | Pooled balanced accuracy on 83 held-out participants | Development (pooled) |
+|---|---:|---:|
+| Full-edge logistic (primary) | 60.7% | 69.0% |
+| Raw PCA4 quantum kernel | 65.6% | 60.1% |
+| Same circuit without entangling gates | 64.0% | not run |
+| Raw PCA4 random forest (best classical by inner CV) | 61.0% | not run |
+| Matched raw PCA4 logistic | 55.8% | 58.1% |
+
+The primary hypothesis was inconclusive: exact one-sided p = 0.042 against a pre-set 0.025, with a conservative 95% interval of 50.4% to 73.4%. The fixed testing sequence therefore stopped before the quantum comparisons. The quantum kernel scored highest, but its entanglement-free classical version came within 1.6 points, and finite-shot estimation erased its lead (60.4% at 10,000 shots). The [results note](docs/confirmation-results.md) has every arm, the controls and the audit.
 
 ## Run and reproduce
 
@@ -83,7 +97,7 @@ The original classical reference was independently rerun: all 1,296 prediction r
 
 ## Current status and companion project
 
-The primary benchmark and bounded follow-ups are complete. External validation remains unresolved: an ABIDE II metadata inventory found 1,007 candidates across 16 readable collection tables, but the available tables lack the quality fields required by the primary policy. There is no ABIDE II model score. The [readiness note](docs/external-validation-readiness.md) explains what is missing.
+The primary benchmark, bounded follow-ups and a locked held-out confirmation are complete. Validation on an independent cohort remains unresolved: an ABIDE II metadata inventory found 1,007 candidates across 16 readable collection tables, but the available tables lack the quality fields required by the primary policy. There is no ABIDE II model score. The [readiness note](docs/external-validation-readiness.md) explains what is missing.
 
 The next portfolio study, **[Quantum generative learning](https://github.com/MostafaAbdelmegeed/quantum-generative-learning)**, studies classical training of IQP generators, Qiskit sampling and connectivity/noise tradeoffs. It is a separate project with synthetic data and its own protocols. The [research comparison](docs/quantum-portfolio-research.md) records why that direction was selected.
 
