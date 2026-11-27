@@ -1,0 +1,151 @@
+{
+  "dataset_sha256": "0e074472af725fdcc1fd4f6df84d73a6fc72df0add73dc1256d7b71c4b0e5f79",
+  "derivative": "cpac/filt_noglobal/rois_cc200",
+  "development_overlap": 0,
+  "experiment_sha256": "eb8df5041f639071c774191c9c368c91af2bc4c2eba1aca599cca7d61df2783b",
+  "exported_from": {
+    "report_sha256": "47be497c6795bb41b0e2397adea2b7e8e7ac44324ce0fe91ac4112656a54427e",
+    "run_finished_utc": "2026-11-27T11:54:10.574424+00:00",
+    "run_started_utc": "2026-11-27T11:53:44.091123+00:00",
+    "source_snapshot_sha256": "2a9f6fc8860660596e0fcf93692874d2776e572fbed9ce7603606b53f966a29d"
+  },
+  "feature_count": 19900,
+  "included": {
+    "autism": 37,
+    "by_acquisition_group": {
+      "CALTECH": {
+        "autism": 0,
+        "control": 2,
+        "total": 2
+      },
+      "KKI": {
+        "autism": 8,
+        "control": 20,
+        "total": 28
+      },
+      "MAX_MUN": {
+        "autism": 2,
+        "control": 1,
+        "total": 3
+      },
+      "OLIN": {
+        "autism": 11,
+        "control": 6,
+        "total": 17
+      },
+      "PITT": {
+        "autism": 7,
+        "control": 4,
+        "total": 11
+      },
+      "SBL": {
+        "autism": 1,
+        "control": 0,
+        "total": 1
+      },
+      "SDSU": {
+        "autism": 7,
+        "control": 13,
+        "total": 20
+      },
+      "STANFORD": {
+        "autism": 1,
+        "control": 0,
+        "total": 1
+      }
+    },
+    "control": 46,
+    "subjects": 83
+  },
+  "lockfile_sha256": "1eaef8a7bcc8ddeec2c1eaf41764dd3e7fccbfca35af612dbbc9bf4f933b9502",
+  "manifest_sha256": "a6417c08f3417f5429d9ab355b3b538b5335a6c9a78773d5b61f4be4a9775192",
+  "metadata_sha256": "009f01a89697113e5375ded4fbcff4c85e89a4daa6d13e63c21ae5d57dda0865",
+  "policy_sha256": "6452bbc7e3bbd8fb1cba3f92afe120b076677966695739020560163a563793fb",
+  "pool": {
+    "autism": 49,
+    "by_acquisition_group": {
+      "CALTECH": {
+        "autism": 0,
+        "control": 2,
+        "total": 2
+      },
+      "KKI": {
+        "autism": 8,
+        "control": 20,
+        "total": 28
+      },
+      "MAX_MUN": {
+        "autism": 2,
+        "control": 1,
+        "total": 3
+      },
+      "OHSU": {
+        "autism": 11,
+        "control": 7,
+        "total": 18
+      },
+      "OLIN": {
+        "autism": 11,
+        "control": 6,
+        "total": 17
+      },
+      "PITT": {
+        "autism": 7,
+        "control": 4,
+        "total": 11
+      },
+      "SBL": {
+        "autism": 1,
+        "control": 0,
+        "total": 1
+      },
+      "SDSU": {
+        "autism": 8,
+        "control": 15,
+        "total": 23
+      },
+      "STANFORD": {
+        "autism": 1,
+        "control": 0,
+        "total": 1
+      }
+    },
+    "control": 55,
+    "subjects": 104
+  },
+  "protocol_canonical_sha256": "c9111aff2c158fbd37bbf2e10c17c8ff3aae4681a21a5ad9e5b1e02281042a78",
+  "protocol_version": "abide-confirmation-v1",
+  "purpose": "confirmation_dataset",
+  "run_finished_utc": "2026-11-27T11:54:10.574424+00:00",
+  "run_started_utc": "2026-11-27T11:53:44.091123+00:00",
+  "scan_exclusions": {
+    "invalid_roi_signal": 3,
+    "scan_below_minimum_timepoints": 18
+  },
+  "source_sha256": {
+    "__init__.py": "0fec92d3b6f0c51c7b4594d3644226aa0afc8489cf640bc61951ae6e74bea568",
+    "baselines.py": "e0431851e6be93934bab8a6d2001c56a89b76fd125998e6204e3f532bcbb19f2",
+    "confirmation.py": "158286ac732c381baf6d316f63dd7f71f59b2c15188058999c12ea91fd61693f",
+    "confirmation_stats.py": "2159cbfa398dee3a0b41a4063b93858f92e2dbffebe4228df6686165d85dae42",
+    "covariation.py": "69f9c228ee4ed21abf191e2ec3681f63b7aaac46fc9cd91d3218db2f08e5390b",
+    "data/__init__.py": "5ac8cb992062e110f0e6b5fcce8cfd7b072303c635ff7dae44a78ca3ef21d6c3",
+    "data/abide.py": "b6b0ddd7ac558144bcf23b084f967fca6c65ec66aabf1036a245c076b60d2eff",
+    "data/cohort.py": "d6d54f33ec7e0b244044ec5333101f3692ba0e2c2a56a826bf0e9a5aa8b37957",
+    "data/connectivity.py": "fa642a179b86b07fde15be60b192e281cfc79e61f790600981ed47729933991e",
+    "data/dataset.py": "9a71a9e31d017181e26ed42642a22b3052b320d60631bb49ee2fcf2ff4c0cdc3",
+    "data/smoke.py": "1ab11f8cd04a5cd98e556e1c440b37e1c478581a06fe71efc56b06fd248f858f",
+    "data/splits.py": "d36ae5d4adf916b553b434108f02c2aa0ac0c5951e640b71a309a95ecccb66c1",
+    "evaluation.py": "9629daea9bf1f0453b08f49bdc57142d18ca379d073de1061dea0d436445b3be",
+    "experiments.py": "0c36b19d70d31e61c1b5832b84936eea482b86d979cde713c603be0da4b1339a",
+    "graph_encoder.py": "a7e9ca4131102360730f76f106b4de3c1e45915620947cde2c2b90ca92a32f91",
+    "graph_experiment.py": "c9c868a3c617ad4f1d5d96df407c2beb43c3b3b2cc8804baa1072f5ebf65fbcf",
+    "permutation.py": "fb64d163c52529974b3d235a55ce07c8d47ce982a7c9ede915de9c6a778acf0a",
+    "provenance.py": "2e2e5a1a38599210eeeceec1c8384d2700906712cd53793acb38b1515da658fc",
+    "quantum_kernels.py": "ac8863b8a7a09ddc17735978b692d4cf60ddca9d54dbfc80866f6cf32565ec02",
+    "readouts.py": "f379dc146ba44c1e312e4d6b72b493040930de0bb9427f95ce22d8ebc1e34821",
+    "representations.py": "97d8058e7845c6440d7da767a8cccb74c4b229b38ba7d77b3682a4e70f828173",
+    "variational.py": "c44bc27fcf7cf13c06b2534933e733320e9422b69c03d8ab5596196eddcbed4c",
+    "variational_experiment.py": "61804fc302079ea5b111cc87827c73b4695fc858c027315c586371183010f85d"
+  },
+  "source_snapshot_sha256": "2a9f6fc8860660596e0fcf93692874d2776e572fbed9ce7603606b53f966a29d"
+}
