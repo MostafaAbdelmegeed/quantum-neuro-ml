@@ -113,7 +113,7 @@ H2. The locked PCA4 quantum kernel has higher pooled balanced accuracy than the 
 | inconclusive (underpowered) | anything else |
 | not tested | the previous hypothesis did not reach a positive outcome |
 
-Each paired comparison also reports the Bayesian-bootstrap posterior probability that the difference lies above, inside or below a ±3-point region of practical equivalence [20][22], plus DeLong's test for the AUROC difference [15].
+Each paired comparison also reports the Bayesian-bootstrap posterior probability that the difference lies above, inside or below a ±3-point region of practical equivalence [20][22]. The 3-point margin is our choice; no source sets it. DeLong's test covers the AUROC difference [15].
 
 ## Precision, and what to expect
 
@@ -128,7 +128,7 @@ Simulations at 52 participants per class give these figures [CALC]:
 
 Two consequences follow. First, H2 and H3 are expected to be inconclusive even if the development effect is real. A non-significant result will be reported as underpowered, never as evidence of no difference [20]. Second, the development effect is smaller on this study's metric than the headline suggests. The quoted +5 points is a mean of per-site balanced accuracies. On pooled out-of-fold predictions, the metric used here, the development gap between the quantum kernel and matched logistic was +2.0 points (60.1% vs 58.1%), below the +3-point smallest effect of interest.
 
-Earlier ABIDE I leave-site-out studies report 60 to 71% accuracy [24][25][26][29][31], and one blinded challenge lost about 0.08 AUC on a new site [27]. The expected pooled balanced accuracy for the primary model is in the low to mid 60s. A primary result above 72% will trigger a leakage check before anyone interprets it.
+Most earlier ABIDE I cross-site studies report 60 to 71% accuracy [24][25][26][29][31], and one blinded challenge lost about 0.08 AUC on a new site [27]. The expected pooled balanced accuracy for the primary model is in the low to mid 60s. A primary result above 72% will trigger a leakage check before anyone interprets it.
 
 ## Reported alongside the hypotheses
 

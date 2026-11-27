@@ -6,7 +6,7 @@ Research run 2026-11-27. Mode: academic, method comparison with design recommend
 
 A one-shot test of locked models on the 104 QC-passing ABIDE I participants from small sites counts as external evaluation under TRIPOD+AI and PROBAST+AI, because none of those participants informed development [1][2]. The data come from the same consortium and pipeline, so the test speaks to reproducibility more than to transportability [4][5]. The sample supports one confirmatory question. At about 50 per class, a balanced-accuracy (BA) interval is roughly ±9 points [10][CALC]. A test that the full-edge logistic model beats chance has 89 to 98% power if its true BA is 0.65 to 0.69 [CALC]. A test that the 4-qubit kernel beats its matched classical model by 5 points has only 10 to 24% power [CALC]. The quantum comparison therefore belongs in a gated, pre-registered estimation tier with explicit "supports / contradicts / inconclusive" rules. It should run alongside the controls the QML benchmarking literature asks for: an entanglement ablation, a declared set of tuned classical comparators, and Gram-matrix diagnostics [37][39][43].
 
-Screening: 55 logged queries returned 357 hits. We screened titles and abstracts of those hits, read 53 works in full or in abstract, and cite 45 of them here. Several logged queries were exploratory web searches whose hit counts were not recorded, so 357 is a floor.
+Screening: 55 logged queries returned 357 hits. We screened titles and abstracts of those hits, read 53 works in full or in abstract, and cite 46 of them here. A separate citation check found 74 of 86 claims fully supported, 11 partly supported and 1 wrong; all were corrected, and all 46 cited works were confirmed to exist with matching metadata. Several logged queries were exploratory web searches whose hit counts were not recorded, so 357 is a floor.
 
 ## 1. What kind of validation this is
 
@@ -20,7 +20,7 @@ The reporting items that matter here are TRIPOD+AI item 10 (justify the evaluati
 
 Rules of thumb ask for at least 100 events and 100 non-events for discrimination, and 200 of each for calibration curves [3][6]. Riley et al. call these rules "problematic, because they are not specific to either the model or the clinical setting" and recommend a precision-based calculation instead [3]. With 49 autism and 55 control participants, this study has about half the first rule. The honest response is to state the expected precision rather than claim adequacy.
 
-Varoquaux reports error bars of about ±10% for 100 samples [10]. Our own calculation for 52 per class gives a BA standard error of 0.045 to 0.048 and a 95% half-width of 0.089 to 0.094 for true BA between 0.69 and 0.60. A class-stratified bootstrap reproduces those widths, and AUROC intervals are slightly wider, at 0.19 to 0.21 in full width [CALC][18].
+Varoquaux reports error bars of about ±10% for 100 samples [10]. Our own calculation for 52 per class gives a BA standard error of 0.045 to 0.048 and a 95% half-width of 0.089 to 0.094 for true BA between 0.69 and 0.60. A class-stratified bootstrap reproduces those widths to within 0.006. AUROC intervals are slightly wider, at 0.18 to 0.21 in full width [CALC], and Hanley and McNeil give the closed-form standard error used for them [18].
 
 | Quantity at n = 104 (52/52) | Value |
 |---|---|
@@ -28,7 +28,7 @@ Varoquaux reports error bars of about ±10% for 100 samples [10]. Our own calcul
 | Power, BA > 0.5, one-sided α = 0.025, true BA 0.60 / 0.65 / 0.69 | 0.57 / 0.89 / 0.98 [CALC] |
 | Power, 5-point paired BA gain, exact McNemar, 20 to 35% discordance | 0.10 to 0.15 [CALC] |
 | Power, same gain, mid-p McNemar | 0.13 to 0.19 [CALC] |
-| Power, same gain, paired bootstrap CI excludes 0 | 0.14 to 0.24 [CALC] |
+| Power, same gain, paired bootstrap CI excludes 0 (20% and 30% discordance) | 0.14 to 0.24 [CALC] |
 | Power, matched AUROC gain, DeLong | 0.19 to 0.38 [CALC] |
 | CI width inflation from site clustering, ICC 0.02 / 0.05 / 0.10 | ×1.10 / ×1.23 / ×1.42 [CALC] |
 
@@ -50,7 +50,7 @@ On multiplicity, the FDA's guidance describes fixed-sequence testing: endpoints 
 
 ## 4. What earlier ABIDE studies predict
 
-Leave-site-out results on ABIDE I cluster between 60 and 71% accuracy:
+Most cross-site results on ABIDE I fall between 60 and 71% accuracy. Nielsen et al. used pooled leave-one-out rather than leave-site-out, and one 2026 preprint reports 82.0% leave-site-out accuracy, far above every other figure; we read only its abstract and treat it as unverified [46].
 
 | Study | Data | Evaluation | Result |
 |---|---|---|---|
@@ -62,19 +62,19 @@ Leave-site-out results on ABIDE I cluster between 60 and 71% accuracy:
 | Traut 2022 [27][28] | 2,117 subjects, challenge | blinded private set, then new site | AUC 0.80, then 0.721 at EU-AIMS |
 | Dadi 2019 [32] | 866 subjects | random shuffle-split (contrast only) | median AUC 69.7% |
 
-The development estimate of 69.1% site-mean BA (pooled 69.0%, AUROC 0.76) sits at the top of that range. Traut et al. saw AUC fall by about 0.08 on a site added after their challenge and called the biomarkers "fragile in the face of dataset shifts" [27]. Abraham et al. found inter-site accuracy still rising at 690 training subjects [24], and Traut et al. found no plateau with sample size [28]. A reasonable expectation for the confirmation set is a pooled BA in the low-to-mid 60s, with a result above about 72% treated as a prompt to check for leakage.
+The development estimate of 69.1% site-mean BA (site-mean AUROC 0.78; pooled BA 69.0%, pooled AUROC 0.76) sits at the top of that range. Traut et al. saw AUC fall by about 0.08 on a site added after their challenge and called the biomarkers "fragile in the face of dataset shifts" [27]. Abraham et al. found inter-site accuracy still rising at 690 training subjects [24], and Traut et al. found no plateau with sample size [28]. A reasonable expectation for the confirmation set is a pooled BA in the low-to-mid 60s, with a result above about 72% treated as a prompt to check for leakage.
 
 Two warnings carry over. Serra et al. found that harmonisation fitted on the whole dataset scored higher than training-only harmonisation, which they attribute to leakage [30]. The locked pipeline has no harmonisation step, and every scaler, PCA and residualiser is fitted on development data only. Second, Scheinost et al. note that "if a model fails to generalize to a novel dataset, it may not be because the model is invalid" [11]. Small sites differ in age range and scanner, so a drop does not by itself mean the development result was wrong.
 
-The only quantum study on ABIDE with leave-site-out evaluation found 8-qubit kernels statistically indistinguishable from an RBF kernel given the same 8 features (0.58 to 0.62 accuracy), with shot sampling lowering QSVM accuracy from 0.622 to 0.593 [31]. It is an unreviewed preprint.
+One of the first quantum studies on ABIDE with leave-site-out evaluation (the authors' phrase is "among the first") found mostly parity. Its 8-qubit kernels were statistically indistinguishable from an RBF kernel given the same 8 features (0.58 to 0.62 accuracy), while a trainable quantum kernel gained 0.064 AUC over its classical twin [31]. Under shot sampling, QSVM accuracy dropped to 0.593 only at 128 shots; 256 to 8,192 shots gave 0.622 to 0.643 [31]. It is an unreviewed preprint.
 
 ## 5. Quantum kernel validation pitfalls
 
-At 4 qubits, exponential concentration is not the risk. Thanasilp et al. prove concentration as qubit count grows [33], and the development Gram matrix has a mean off-diagonal value of 0.138 against a 1/16 floor (lock-time diagnostic, development data only). Bandwidth is the risk. Shaydulin and Wild show that bandwidth "can be controlled by rescaling the datapoints" [34]. Canatar et al. show it can take a model "from provably not being able to generalize ... to good generalization" [35]. Bowles et al. found that most quantum kernels in their 160-dataset benchmark behaved much like a Gaussian-kernel SVM [39].
+At 4 qubits, exponential concentration is not the risk. Thanasilp et al. show that, under stated conditions, kernel values concentrate exponentially as qubit count grows [33], and the development Gram matrix has a mean off-diagonal value of 0.138 against a 1/16 floor (lock-time diagnostic, development data only). Bandwidth is the risk. Shaydulin and Wild show that bandwidth "can be controlled by rescaling the datapoints" [34]. Canatar et al. show it can take a model "from provably not being able to generalize ... to good generalization" [35]. Bowles et al. found that most quantum kernels in their 160-dataset benchmark behaved much like a Gaussian-kernel SVM [39].
 
 The locked circuit maps each standardised PCA coordinate z to π·tanh(z/2). Without the entangling layer, the depth-1 kernel is a product of cos²(Δ/2) terms, a classical "shift-invariant product of cosines" [43]. To second order cos²(Δ/2) ≈ exp(−Δ²/4), an RBF with γ = 0.25 per coordinate. That value sits inside the RBF comparator's grid (γ ∈ {0.025, 0.25, 2.5}), so the bandwidths are matched. The derivation is ours, and a unit test checks the closed form against the simulator.
 
-Bowles et al. also found that "removing entanglement from a quantum model often results in as good or better performance" and that "out-of-the-box classical machine learning models outperform the quantum classifiers" [39]. Encoding-based models are partial Fourier series whose frequencies the encoding fixes [38]. Classical surrogates "create a natural benchmark the quantum model has to outperform" [36], and random Fourier features can dequantise kernel models under stated conditions [42][44]. Huang et al. propose a geometric difference between quantum and classical Gram matrices. A small value guarantees a classical method does as well "independent of the function values or labels" [37].
+Bowles et al. also found that "removing entanglement from a quantum model often results in as good or better performance" and that "out-of-the-box classical machine learning models outperform the quantum classifiers" [39]. Encoding-based models are partial Fourier series whose frequencies the encoding fixes [38]. For variational re-uploading models, classical surrogates "create a natural benchmark the quantum model has to outperform" [36]. Random Fourier features can dequantise quantum kernel models under stated conditions [42], and shift-invariant embedding kernels fall under random-Fourier-feature universality results [44]. Huang et al. propose a geometric difference between quantum and classical Gram matrices. A small value guarantees a classical method does as well "independent of the function values or labels" [37].
 
 Two 2026 preprints show how comparator choice creates or erases apparent advantage. In one, a +0.17 gap over a tuned RBF fell to +0.002 against a random forest, and a Laplacian kernel beat the Gaussian [43]. In the other, tuned tree ensembles matched or beat the quantum models [45]. Both are unreviewed (grade C). Schuld and Killoran question whether "beating" classical models should dominate QML research at all [40].
 
@@ -89,11 +89,11 @@ Shot noise matters for hardware, not for the exact-simulation claim. Gentinetta 
 | 3 | One confirmatory hypothesis: full-edge logistic BA > 0.5, exact permutation (hypergeometric) test, one-sided α = 0.025 | [19][14][CALC] |
 | 4 | Conservative 95% interval: union of class-stratified participant and site-cluster bootstraps | [16][7][CALC] |
 | 5 | Quantum comparisons gated by fixed sequence, class-stratified mid-p McNemar, labelled underpowered | [21][17][14] |
-| 6 | Smallest effect of interest +3 BA points; Bayesian-bootstrap ROPE summary | [20][22] |
+| 6 | Smallest effect of interest +3 BA points (our choice; no source sets the margin); Bayesian-bootstrap ROPE summary | [20][22] |
 | 7 | Controls: entanglement ablation, declared classical set (logistic, RBF, Laplacian, random forest) with best chosen by inner CV, covariates-only model | [39][43][45] |
 | 8 | Lock-time Gram diagnostics: concentration, effective rank, target alignment, geometric difference | [33][37][43] |
-| 9 | Shot-noise sensitivity as a secondary analysis | [41][31] |
-| 10 | Report AUROC, sensitivity, specificity and calibration; per-site results descriptive only | [1][2][9][7] |
+| 9 | Shot-noise sensitivity as a secondary analysis | [41] |
+| 10 | Report AUROC, sensitivity, specificity and calibration; per-site results descriptive only | [1][2][7] |
 | 11 | Report all arms, including failures, and every deviation | [13][39] |
 
 ## Open problems and gaps
@@ -145,7 +145,7 @@ Grades: A top venue, B other peer-reviewed or strong preprint, C preprint withou
 32. Dadi K, Rahim M, Abraham A, et al. Benchmarking functional connectome-based predictive models for resting-state fMRI. NeuroImage 2019. doi:10.1016/j.neuroimage.2019.02.062. Grade A. ABIDE AUC 57.4% / 69.7% / 75.3% (5th / median / 95th percentile).
 33. Thanasilp S, Wang S, Cerezo M, Holmes Z. Exponential concentration in quantum kernel methods. Nat Commun 2024;15:5200. doi:10.1038/s41467-024-49287-w. Grade A. "values of quantum kernels over different input data can be exponentially concentrated (in the number of qubits) towards some fixed value."
 34. Shaydulin R, Wild SM. Importance of kernel bandwidth in quantum machine learning. Phys Rev A 2022;106:042407. doi:10.1103/PhysRevA.106.042407. Grade A. "the bandwidth can be controlled by rescaling the datapoints."
-35. Canatar A, Peters E, Pehlevan C, et al. Bandwidth enables generalization in quantum kernel models. arXiv:2206.06686v3, 2022. Grade B. "changing the value of the bandwidth can take a model from provably not being able to generalize to any target function to good generalization for well-aligned targets."
+35. Canatar A, Peters E, Pehlevan C, et al. Bandwidth enables generalization in quantum kernel models. Transactions on Machine Learning Research, 2023 (arXiv:2206.06686v3 read). Grade A. "changing the value of the bandwidth can take a model from provably not being able to generalize to any target function to good generalization for well-aligned targets."
 36. Schreiber FJ, Eisert J, Meyer JJ. Classical surrogates for quantum learning models. Phys Rev Lett 2023;131:100803. doi:10.1103/PhysRevLett.131.100803. Grade A. "they create a natural benchmark the quantum model has to outperform."
 37. Huang HY, Broughton M, Mohseni M, et al. Power of data in quantum machine learning. Nat Commun 2021;12:2631. doi:10.1038/s41467-021-22539-9. Grade A. "If the geometric difference is small, then a classical ML method is guaranteed to provide similar or better performance in prediction on the data set, independent of the function values or labels."
 38. Schuld M, Sweke R, Meyer JJ. Effect of data encoding on the expressive power of variational quantum machine learning models. Phys Rev A 2021;103:032430. doi:10.1103/PhysRevA.103.032430. Grade A. "a quantum model as a partial Fourier series in the data."
@@ -156,5 +156,7 @@ Grades: A top venue, B other peer-reviewed or strong preprint, C preprint withou
 43. Saad, Toufah, El Hafidi. Quantum kernels on breast data: concentration, surrogates, and two ways an advantage gets manufactured. arXiv:2611.32942v1, 2026. Grade C. "a product state with no entanglement and whose kernel is a classical shift-invariant product of cosines"; "Comparator choice and selection each produce effects larger than any quantum-classical difference we measured."
 44. Gil-Fuster E, Eisert J, Dunjko V. On the expressivity of embedding quantum kernels. Mach Learn Sci Technol 2024;5:025003. doi:10.1088/2632-2153/ad2f51. Grade A, abstract. Shift-invariant kernels are universal under efficient Fourier sampling.
 45. Gillani et al. How quantum is the advantage? A fair benchmark and attribution audit of QML for network intrusion detection. arXiv:2608.18155v1, 2026. Grade C, abstract. "Tuned classical models (Random Forest, XGBoost) match or exceed the quantum models."
+
+46. Rahman, Shojaee-Mend, Hatamikia. Multimodal connectome fusion via cross-attention for autism spectrum disorder classification using graph learning. arXiv:2603.15168v1, 2026. Grade C, abstract. Leave-site-out average cross-site accuracy 82.0%.
 
 [CALC] Simulations and closed-form calculations in `findings/confirmation-stats-calc.py`, output in `findings/calc-out.txt`.
