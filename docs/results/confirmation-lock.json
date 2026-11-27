@@ -1,0 +1,1777 @@
+{
+  "best_classical": {
+    "candidates": {
+      "raw_pca4_forest_s42": 0.6147555517734495,
+      "raw_pca4_laplacian_s42": 0.6067250263197379,
+      "raw_pca4_logistic_s42": 0.591382313776745,
+      "raw_pca4_rbf_s42": 0.5858285450768483
+    },
+    "inner_balanced_accuracy": 0.6147555517734495,
+    "name": "raw_pca4_forest_s42"
+  },
+  "development_covariates": {
+    "age": {
+      "max": 50.2231,
+      "mean": 16.357721064814815,
+      "min": 6.47
+    },
+    "mean_fd": {
+      "max": 0.1991687796,
+      "mean": 0.07440304787916666,
+      "min": 0.0161171065
+    },
+    "sex_code_2": 79
+  },
+  "development_dataset_sha256": "65e4243398a81058e5ec57b3654e571a2f71653328ac0fbdae05f4f0e7eb64b0",
+  "development_groups": [
+    "LEUVEN",
+    "NYU",
+    "TRINITY",
+    "UCLA",
+    "UM",
+    "USM",
+    "YALE"
+  ],
+  "development_subject_ids_sha256": "3f8faad4df4f9cc5a16c6db5a14ab1613e8eb0c350e756fd6026ea11de4a4055",
+  "development_subjects": 432,
+  "experiment_sha256": "748b1a79794714d25f2c34f3d929a3a6d4b518c0699fb105cd5e8f07cdc662c9",
+  "exported_from": {
+    "report_sha256": "1411c747222a99c08142bd7fad28f8a2ebdd93d5cdb2b406deb5f2a4d9f2486d",
+    "run_finished_utc": "2026-11-27T11:52:34.985790+00:00",
+    "run_started_utc": "2026-11-27T11:50:00.450680+00:00",
+    "source_snapshot_sha256": "392a619be0f8e9b850e739ac843aa17b9f6f952a42d2a52ce97236fb816656ce"
+  },
+  "inner_cv": "3_fold_GroupKFold_over_all_development_groups",
+  "kernel_diagnostics": {
+    "geometric_difference_classical_given_quantum": {
+      "raw_pca4_laplacian_s42_vs_raw_pca4_quantum_s42": 23.35120454658444,
+      "raw_pca4_product_s42_vs_raw_pca4_quantum_s42": 46.7238660101896,
+      "raw_pca4_rbf_s42_vs_raw_pca4_quantum_s42": 50.26820961810477
+    },
+    "kernels": {
+      "raw_pca4_laplacian_s42": {
+        "centered_target_alignment": 0.03196670130936246,
+        "effective_rank": 2.2983427635543343,
+        "off_diagonal_mean": 0.8667372955703126,
+        "off_diagonal_std": 0.04884293599675596
+      },
+      "raw_pca4_product_s42": {
+        "centered_target_alignment": 0.027974806371942173,
+        "effective_rank": 31.47279941946276,
+        "off_diagonal_mean": 0.13248501174291197,
+        "off_diagonal_std": 0.1959093126132711
+      },
+      "raw_pca4_quantum_s42": {
+        "centered_target_alignment": 0.03121930619617056,
+        "effective_rank": 36.18698496246252,
+        "off_diagonal_mean": 0.13770306067433283,
+        "off_diagonal_std": 0.1877776026567056
+      },
+      "raw_pca4_rbf_s42": {
+        "centered_target_alignment": 0.03111981044054172,
+        "effective_rank": 2.891357297544325,
+        "off_diagonal_mean": 0.7412248923510868,
+        "off_diagonal_std": 0.14820876737428385
+      }
+    },
+    "regularization": 0.001
+  },
+  "lockfile_sha256": "1eaef8a7bcc8ddeec2c1eaf41764dd3e7fccbfca35af612dbbc9bf4f933b9502",
+  "models": [
+    {
+      "diagnostics": {
+        "convergence_warning_count": 0,
+        "training_representation_sha256": "141eb39d73f9937a83550bb4997b9e009d635fb2b8532c7ffda308fb77ec8495"
+      },
+      "grid": {
+        "model__C": [
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ]
+      },
+      "inner_balanced_accuracy": 0.7001911840830238,
+      "inner_grid_mean_balanced_accuracy": [
+        {
+          "mean": 0.7001911840830238,
+          "parameters": {
+            "model__C": 0.001
+          }
+        },
+        {
+          "mean": 0.6880621146505836,
+          "parameters": {
+            "model__C": 0.01
+          }
+        },
+        {
+          "mean": 0.6861894554745538,
+          "parameters": {
+            "model__C": 0.1
+          }
+        },
+        {
+          "mean": 0.6906804549577349,
+          "parameters": {
+            "model__C": 1.0
+          }
+        }
+      ],
+      "model_file": "full_edge_logistic.joblib",
+      "model_sha256": "aa59dbbeb5c38bed721d977bd89f1bb995360f5bcb32b89fdc161d12ff79eb7e",
+      "name": "full_edge_logistic",
+      "selected_parameters": {
+        "model__C": 0.001
+      },
+      "specification": {
+        "dimensions": null,
+        "family": "logistic",
+        "name": "full_edge_logistic",
+        "representation": "raw",
+        "role": "primary",
+        "seed": 42
+      }
+    },
+    {
+      "diagnostics": {
+        "convergence_warning_count": 0,
+        "model": {
+          "depth": 1,
+          "device": "default.qubit",
+          "entangle": true,
+          "minimum_training_eigenvalue": -7.903600633417639e-15,
+          "off_diagonal_kernel_mean": 0.13770306067433283,
+          "off_diagonal_kernel_std": 0.1877776026567056,
+          "pennylane_version": "0.45.1",
+          "qubits": 4,
+          "refit_training_state_vectors": 432,
+          "shots": null,
+          "training_kernel_entries": 186624
+        },
+        "pca_explained_variance_ratio": [
+          0.2735574749126935,
+          0.023378929583774802,
+          0.021522782354504662,
+          0.018205061371783945,
+          0.015024673619772212,
+          0.013990534968303112,
+          0.011220787032626951,
+          0.009971044642302482
+        ],
+        "training_representation_sha256": "0758a2df088fd29868038001bec60dc1221c8dc5bc186ab8a402563881579451"
+      },
+      "grid": {
+        "model__C": [
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ],
+        "model__depth": [
+          1,
+          2
+        ]
+      },
+      "inner_balanced_accuracy": 0.5784110282285648,
+      "inner_grid_mean_balanced_accuracy": [
+        {
+          "mean": 0.5604313550507511,
+          "parameters": {
+            "model__C": 0.1,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.5,
+          "parameters": {
+            "model__C": 0.1,
+            "model__depth": 2
+          }
+        },
+        {
+          "mean": 0.5672062979368163,
+          "parameters": {
+            "model__C": 1.0,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.5323700243777058,
+          "parameters": {
+            "model__C": 1.0,
+            "model__depth": 2
+          }
+        },
+        {
+          "mean": 0.5784110282285648,
+          "parameters": {
+            "model__C": 10.0,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.49091626737547056,
+          "parameters": {
+            "model__C": 10.0,
+            "model__depth": 2
+          }
+        },
+        {
+          "mean": 0.5361518255860783,
+          "parameters": {
+            "model__C": 100.0,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.5082080665708534,
+          "parameters": {
+            "model__C": 100.0,
+            "model__depth": 2
+          }
+        }
+      ],
+      "model_file": "raw_pca4_quantum_s42.joblib",
+      "model_sha256": "8dcb8bea4c1aaa61770b144df9be64c466a3e8558caf494cd3e0e3e5fc3bf2f1",
+      "name": "raw_pca4_quantum_s42",
+      "selected_parameters": {
+        "model__C": 10.0,
+        "model__depth": 1
+      },
+      "specification": {
+        "dimensions": 4,
+        "family": "quantum",
+        "name": "raw_pca4_quantum_s42",
+        "representation": "raw",
+        "role": "key_secondary",
+        "seed": 42
+      }
+    },
+    {
+      "diagnostics": {
+        "convergence_warning_count": 0,
+        "pca_explained_variance_ratio": [
+          0.2735574749126935,
+          0.023378929583774802,
+          0.021522782354504662,
+          0.018205061371783945,
+          0.015024673619772212,
+          0.013990534968303112,
+          0.011220787032626951,
+          0.009971044642302482
+        ],
+        "training_representation_sha256": "0758a2df088fd29868038001bec60dc1221c8dc5bc186ab8a402563881579451"
+      },
+      "grid": {
+        "model__C": [
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ]
+      },
+      "inner_balanced_accuracy": 0.591382313776745,
+      "inner_grid_mean_balanced_accuracy": [
+        {
+          "mean": 0.591382313776745,
+          "parameters": {
+            "model__C": 0.001
+          }
+        },
+        {
+          "mean": 0.5871562261939159,
+          "parameters": {
+            "model__C": 0.01
+          }
+        },
+        {
+          "mean": 0.5803660360469841,
+          "parameters": {
+            "model__C": 0.1
+          }
+        },
+        {
+          "mean": 0.5810574794350566,
+          "parameters": {
+            "model__C": 1.0
+          }
+        }
+      ],
+      "model_file": "raw_pca4_logistic_s42.joblib",
+      "model_sha256": "f037356ce9b6e4a023b8ce4a1cc7d72fb8c60042c9a9989df1352c5e36f66d83",
+      "name": "raw_pca4_logistic_s42",
+      "selected_parameters": {
+        "model__C": 0.001
+      },
+      "specification": {
+        "dimensions": 4,
+        "family": "logistic",
+        "name": "raw_pca4_logistic_s42",
+        "representation": "raw",
+        "role": "key_secondary",
+        "seed": 42
+      }
+    },
+    {
+      "diagnostics": {
+        "convergence_warning_count": 0,
+        "pca_explained_variance_ratio": [
+          0.2735574749126935,
+          0.023378929583774802,
+          0.021522782354504662,
+          0.018205061371783945,
+          0.015024673619772212,
+          0.013990534968303112,
+          0.011220787032626951,
+          0.009971044642302482
+        ],
+        "training_representation_sha256": "0758a2df088fd29868038001bec60dc1221c8dc5bc186ab8a402563881579451"
+      },
+      "grid": {
+        "model__C": [
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ],
+        "model__gamma": [
+          0.025,
+          0.25,
+          2.5
+        ]
+      },
+      "inner_balanced_accuracy": 0.5858285450768483,
+      "inner_grid_mean_balanced_accuracy": [
+        {
+          "mean": 0.5564903282110253,
+          "parameters": {
+            "model__C": 0.1,
+            "model__gamma": 0.025
+          }
+        },
+        {
+          "mean": 0.5772996927056057,
+          "parameters": {
+            "model__C": 0.1,
+            "model__gamma": 0.25
+          }
+        },
+        {
+          "mean": 0.5,
+          "parameters": {
+            "model__C": 0.1,
+            "model__gamma": 2.5
+          }
+        },
+        {
+          "mean": 0.5858285450768483,
+          "parameters": {
+            "model__C": 1.0,
+            "model__gamma": 0.025
+          }
+        },
+        {
+          "mean": 0.581658445925046,
+          "parameters": {
+            "model__C": 1.0,
+            "model__gamma": 0.25
+          }
+        },
+        {
+          "mean": 0.5666739742604605,
+          "parameters": {
+            "model__C": 1.0,
+            "model__gamma": 2.5
+          }
+        },
+        {
+          "mean": 0.5714917220445528,
+          "parameters": {
+            "model__C": 10.0,
+            "model__gamma": 0.025
+          }
+        },
+        {
+          "mean": 0.5633153977804205,
+          "parameters": {
+            "model__C": 10.0,
+            "model__gamma": 0.25
+          }
+        },
+        {
+          "mean": 0.5324628995374807,
+          "parameters": {
+            "model__C": 10.0,
+            "model__gamma": 2.5
+          }
+        },
+        {
+          "mean": 0.5545759117252315,
+          "parameters": {
+            "model__C": 100.0,
+            "model__gamma": 0.025
+          }
+        },
+        {
+          "mean": 0.5471611212311727,
+          "parameters": {
+            "model__C": 100.0,
+            "model__gamma": 0.25
+          }
+        },
+        {
+          "mean": 0.5280261377973482,
+          "parameters": {
+            "model__C": 100.0,
+            "model__gamma": 2.5
+          }
+        }
+      ],
+      "model_file": "raw_pca4_rbf_s42.joblib",
+      "model_sha256": "a49cdf282d2bb1c8cf50ca79d44cfe891201b96b1feb1dd077190d5efc047669",
+      "name": "raw_pca4_rbf_s42",
+      "selected_parameters": {
+        "model__C": 1.0,
+        "model__gamma": 0.025
+      },
+      "specification": {
+        "dimensions": 4,
+        "family": "rbf",
+        "name": "raw_pca4_rbf_s42",
+        "representation": "raw",
+        "role": "key_secondary",
+        "seed": 42
+      }
+    },
+    {
+      "diagnostics": {
+        "convergence_warning_count": 0,
+        "pca_explained_variance_ratio": [
+          0.2735574749126935,
+          0.023378929583774802,
+          0.021522782354504662,
+          0.018205061371783945,
+          0.015024673619772212,
+          0.013990534968303112,
+          0.011220787032626951,
+          0.009971044642302482
+        ],
+        "training_representation_sha256": "0758a2df088fd29868038001bec60dc1221c8dc5bc186ab8a402563881579451"
+      },
+      "grid": {
+        "model__C": [
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ],
+        "model__gamma": [
+          0.025,
+          0.25,
+          2.5
+        ]
+      },
+      "inner_balanced_accuracy": 0.6067250263197379,
+      "inner_grid_mean_balanced_accuracy": [
+        {
+          "mean": 0.5,
+          "parameters": {
+            "model__C": 0.1,
+            "model__gamma": 0.025
+          }
+        },
+        {
+          "mean": 0.5710991313418651,
+          "parameters": {
+            "model__C": 0.1,
+            "model__gamma": 0.25
+          }
+        },
+        {
+          "mean": 0.5,
+          "parameters": {
+            "model__C": 0.1,
+            "model__gamma": 2.5
+          }
+        },
+        {
+          "mean": 0.6067250263197379,
+          "parameters": {
+            "model__C": 1.0,
+            "model__gamma": 0.025
+          }
+        },
+        {
+          "mean": 0.5958763427337613,
+          "parameters": {
+            "model__C": 1.0,
+            "model__gamma": 0.25
+          }
+        },
+        {
+          "mean": 0.5781601674722071,
+          "parameters": {
+            "model__C": 1.0,
+            "model__gamma": 2.5
+          }
+        },
+        {
+          "mean": 0.6051842150876133,
+          "parameters": {
+            "model__C": 10.0,
+            "model__gamma": 0.025
+          }
+        },
+        {
+          "mean": 0.5893649485709357,
+          "parameters": {
+            "model__C": 10.0,
+            "model__gamma": 0.25
+          }
+        },
+        {
+          "mean": 0.5581066851170062,
+          "parameters": {
+            "model__C": 10.0,
+            "model__gamma": 2.5
+          }
+        },
+        {
+          "mean": 0.5717852331079364,
+          "parameters": {
+            "model__C": 100.0,
+            "model__gamma": 0.025
+          }
+        },
+        {
+          "mean": 0.5698841521627377,
+          "parameters": {
+            "model__C": 100.0,
+            "model__gamma": 0.25
+          }
+        },
+        {
+          "mean": 0.5581066851170062,
+          "parameters": {
+            "model__C": 100.0,
+            "model__gamma": 2.5
+          }
+        }
+      ],
+      "model_file": "raw_pca4_laplacian_s42.joblib",
+      "model_sha256": "02088696358d4a70600f6a7a35b3827031e0cf326d2815d542697a2572db5287",
+      "name": "raw_pca4_laplacian_s42",
+      "selected_parameters": {
+        "model__C": 1.0,
+        "model__gamma": 0.025
+      },
+      "specification": {
+        "dimensions": 4,
+        "family": "laplacian",
+        "name": "raw_pca4_laplacian_s42",
+        "representation": "raw",
+        "role": "secondary",
+        "seed": 42
+      }
+    },
+    {
+      "diagnostics": {
+        "convergence_warning_count": 0,
+        "pca_explained_variance_ratio": [
+          0.2735574749126935,
+          0.023378929583774802,
+          0.021522782354504662,
+          0.018205061371783945,
+          0.015024673619772212,
+          0.013990534968303112,
+          0.011220787032626951,
+          0.009971044642302482
+        ],
+        "training_representation_sha256": "0758a2df088fd29868038001bec60dc1221c8dc5bc186ab8a402563881579451"
+      },
+      "grid": {
+        "model__max_depth": [
+          2,
+          4,
+          null
+        ],
+        "model__min_samples_leaf": [
+          1,
+          5,
+          10
+        ]
+      },
+      "inner_balanced_accuracy": 0.6147555517734495,
+      "inner_grid_mean_balanced_accuracy": [
+        {
+          "mean": 0.5934032811113357,
+          "parameters": {
+            "model__max_depth": 2,
+            "model__min_samples_leaf": 1
+          }
+        },
+        {
+          "mean": 0.592011391166075,
+          "parameters": {
+            "model__max_depth": 2,
+            "model__min_samples_leaf": 5
+          }
+        },
+        {
+          "mean": 0.5943053986567117,
+          "parameters": {
+            "model__max_depth": 2,
+            "model__min_samples_leaf": 10
+          }
+        },
+        {
+          "mean": 0.6073353998512785,
+          "parameters": {
+            "model__max_depth": 4,
+            "model__min_samples_leaf": 1
+          }
+        },
+        {
+          "mean": 0.6037499426483919,
+          "parameters": {
+            "model__max_depth": 4,
+            "model__min_samples_leaf": 5
+          }
+        },
+        {
+          "mean": 0.6002164842368846,
+          "parameters": {
+            "model__max_depth": 4,
+            "model__min_samples_leaf": 10
+          }
+        },
+        {
+          "mean": 0.6147555517734495,
+          "parameters": {
+            "model__max_depth": null,
+            "model__min_samples_leaf": 1
+          }
+        },
+        {
+          "mean": 0.6057279634454283,
+          "parameters": {
+            "model__max_depth": null,
+            "model__min_samples_leaf": 5
+          }
+        },
+        {
+          "mean": 0.5945600372134434,
+          "parameters": {
+            "model__max_depth": null,
+            "model__min_samples_leaf": 10
+          }
+        }
+      ],
+      "model_file": "raw_pca4_forest_s42.joblib",
+      "model_sha256": "087a4886a1ba6ac250927be39cc6b05fe0d2bf20e3da5cd1a4c973a78fb3c270",
+      "name": "raw_pca4_forest_s42",
+      "selected_parameters": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 1
+      },
+      "specification": {
+        "dimensions": 4,
+        "family": "forest",
+        "forest": {
+          "max_depth": [
+            2,
+            4,
+            null
+          ],
+          "min_samples_leaf": [
+            1,
+            5,
+            10
+          ],
+          "n_estimators": 500
+        },
+        "name": "raw_pca4_forest_s42",
+        "representation": "raw",
+        "role": "secondary",
+        "seed": 42
+      }
+    },
+    {
+      "diagnostics": {
+        "convergence_warning_count": 0,
+        "model": {
+          "depth": 1,
+          "device": "default.qubit",
+          "entangle": false,
+          "minimum_training_eigenvalue": -1.856111098265961e-14,
+          "off_diagonal_kernel_mean": 0.13248501174291197,
+          "off_diagonal_kernel_std": 0.1959093126132711,
+          "pennylane_version": "0.45.1",
+          "qubits": 4,
+          "refit_training_state_vectors": 432,
+          "shots": null,
+          "training_kernel_entries": 186624
+        },
+        "pca_explained_variance_ratio": [
+          0.2735574749126935,
+          0.023378929583774802,
+          0.021522782354504662,
+          0.018205061371783945,
+          0.015024673619772212,
+          0.013990534968303112,
+          0.011220787032626951,
+          0.009971044642302482
+        ],
+        "training_representation_sha256": "0758a2df088fd29868038001bec60dc1221c8dc5bc186ab8a402563881579451"
+      },
+      "grid": {
+        "model__C": [
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ],
+        "model__depth": [
+          1,
+          2
+        ]
+      },
+      "inner_balanced_accuracy": 0.6076671547925759,
+      "inner_grid_mean_balanced_accuracy": [
+        {
+          "mean": 0.586312698569179,
+          "parameters": {
+            "model__C": 0.1,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.5,
+          "parameters": {
+            "model__C": 0.1,
+            "model__depth": 2
+          }
+        },
+        {
+          "mean": 0.5868302193304612,
+          "parameters": {
+            "model__C": 1.0,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.5,
+          "parameters": {
+            "model__C": 1.0,
+            "model__depth": 2
+          }
+        },
+        {
+          "mean": 0.6076671547925759,
+          "parameters": {
+            "model__C": 10.0,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.5,
+          "parameters": {
+            "model__C": 10.0,
+            "model__depth": 2
+          }
+        },
+        {
+          "mean": 0.550301031357586,
+          "parameters": {
+            "model__C": 100.0,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.5,
+          "parameters": {
+            "model__C": 100.0,
+            "model__depth": 2
+          }
+        }
+      ],
+      "model_file": "raw_pca4_product_s42.joblib",
+      "model_sha256": "0d4d866f3682807bbaecd81977626c3bb1f2bb6dabcb38dbe408f99920a54301",
+      "name": "raw_pca4_product_s42",
+      "selected_parameters": {
+        "model__C": 10.0,
+        "model__depth": 1
+      },
+      "specification": {
+        "dimensions": 4,
+        "family": "product",
+        "name": "raw_pca4_product_s42",
+        "representation": "raw",
+        "role": "secondary",
+        "seed": 42
+      }
+    },
+    {
+      "diagnostics": {
+        "convergence_warning_count": 0,
+        "training_representation_sha256": "e77870d6f7d911498db531f08ceed5ed5c4d6d02fa2435565c1df1c5bfd92b68"
+      },
+      "grid": {
+        "model__C": [
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ]
+      },
+      "inner_balanced_accuracy": 0.5893324966887626,
+      "inner_grid_mean_balanced_accuracy": [
+        {
+          "mean": 0.5722204164215876,
+          "parameters": {
+            "model__C": 0.001
+          }
+        },
+        {
+          "mean": 0.5739998800955267,
+          "parameters": {
+            "model__C": 0.01
+          }
+        },
+        {
+          "mean": 0.5780141077378033,
+          "parameters": {
+            "model__C": 0.1
+          }
+        },
+        {
+          "mean": 0.5893324966887626,
+          "parameters": {
+            "model__C": 1.0
+          }
+        }
+      ],
+      "model_file": "covariates_logistic.joblib",
+      "model_sha256": "7f3eb99c5a222e7fe15fec981fbc7ee3bd6b10f10a9fe331bd85fd67a8bbace0",
+      "name": "covariates_logistic",
+      "selected_parameters": {
+        "model__C": 1.0
+      },
+      "specification": {
+        "dimensions": null,
+        "family": "logistic",
+        "name": "covariates_logistic",
+        "representation": "covariates",
+        "role": "control",
+        "seed": 42
+      }
+    },
+    {
+      "diagnostics": {
+        "convergence_warning_count": 0,
+        "input": {
+          "covariate_columns": 4,
+          "design_rank": 5,
+          "training_subjects": 432
+        },
+        "training_representation_sha256": "14089b7c3c5e0e52ba5b813dc55c8993629a75aacaacbf4f7ff2c4967ea9dadf"
+      },
+      "grid": {
+        "model__C": [
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ]
+      },
+      "inner_balanced_accuracy": 0.6701305281266753,
+      "inner_grid_mean_balanced_accuracy": [
+        {
+          "mean": 0.6701305281266753,
+          "parameters": {
+            "model__C": 0.001
+          }
+        },
+        {
+          "mean": 0.6614847172259154,
+          "parameters": {
+            "model__C": 0.01
+          }
+        },
+        {
+          "mean": 0.6511526381533072,
+          "parameters": {
+            "model__C": 0.1
+          }
+        },
+        {
+          "mean": 0.6458521439718948,
+          "parameters": {
+            "model__C": 1.0
+          }
+        }
+      ],
+      "model_file": "residual_full_edge_logistic.joblib",
+      "model_sha256": "ae3d7c7b733d8ca7008b3a036c468691aa3aaa394cac28e79d4c4ee3a69c85a7",
+      "name": "residual_full_edge_logistic",
+      "selected_parameters": {
+        "model__C": 0.001
+      },
+      "specification": {
+        "dimensions": null,
+        "family": "logistic",
+        "name": "residual_full_edge_logistic",
+        "representation": "residual",
+        "role": "secondary",
+        "seed": 42
+      }
+    },
+    {
+      "diagnostics": {
+        "convergence_warning_count": 0,
+        "input": {
+          "covariate_columns": 4,
+          "design_rank": 5,
+          "training_subjects": 432
+        },
+        "model": {
+          "depth": 1,
+          "device": "default.qubit",
+          "entangle": true,
+          "minimum_training_eigenvalue": -1.0017566788799129e-14,
+          "off_diagonal_kernel_mean": 0.13407063841692188,
+          "off_diagonal_kernel_std": 0.18159842014817726,
+          "pennylane_version": "0.45.1",
+          "qubits": 4,
+          "refit_training_state_vectors": 432,
+          "shots": null,
+          "training_kernel_entries": 186624
+        },
+        "pca_explained_variance_ratio": [
+          0.22991010566485617,
+          0.024808141962116677,
+          0.021418876662683613,
+          0.019377185560300728,
+          0.016063357800398755,
+          0.01476227256101266,
+          0.011935089257960758,
+          0.010646501707928756
+        ],
+        "training_representation_sha256": "f6e50dd093d2be59cd427b50862cbec050e92330f7a700fec47e76d91036b608"
+      },
+      "grid": {
+        "model__C": [
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ],
+        "model__depth": [
+          1,
+          2
+        ]
+      },
+      "inner_balanced_accuracy": 0.601766674093097,
+      "inner_grid_mean_balanced_accuracy": [
+        {
+          "mean": 0.601766674093097,
+          "parameters": {
+            "model__C": 0.1,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.5,
+          "parameters": {
+            "model__C": 0.1,
+            "model__depth": 2
+          }
+        },
+        {
+          "mean": 0.6009404432311393,
+          "parameters": {
+            "model__C": 1.0,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.5000760322152766,
+          "parameters": {
+            "model__C": 1.0,
+            "model__depth": 2
+          }
+        },
+        {
+          "mean": 0.5598320143841278,
+          "parameters": {
+            "model__C": 10.0,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.5137887844986285,
+          "parameters": {
+            "model__C": 10.0,
+            "model__depth": 2
+          }
+        },
+        {
+          "mean": 0.542611366489383,
+          "parameters": {
+            "model__C": 100.0,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.4914348938344231,
+          "parameters": {
+            "model__C": 100.0,
+            "model__depth": 2
+          }
+        }
+      ],
+      "model_file": "residual_pca4_quantum_s42.joblib",
+      "model_sha256": "016f9d7a288c6bb522873e2d38b083a6fae7daaec1b6587c0f5fcda3b576a5e2",
+      "name": "residual_pca4_quantum_s42",
+      "selected_parameters": {
+        "model__C": 0.1,
+        "model__depth": 1
+      },
+      "specification": {
+        "dimensions": 4,
+        "family": "quantum",
+        "name": "residual_pca4_quantum_s42",
+        "representation": "residual",
+        "role": "secondary",
+        "seed": 42
+      }
+    },
+    {
+      "diagnostics": {
+        "convergence_warning_count": 0,
+        "input": {
+          "covariate_columns": 4,
+          "design_rank": 5,
+          "training_subjects": 432
+        },
+        "pca_explained_variance_ratio": [
+          0.22991010566485617,
+          0.024808141962116677,
+          0.021418876662683613,
+          0.019377185560300728,
+          0.016063357800398755,
+          0.01476227256101266,
+          0.011935089257960758,
+          0.010646501707928756
+        ],
+        "training_representation_sha256": "f6e50dd093d2be59cd427b50862cbec050e92330f7a700fec47e76d91036b608"
+      },
+      "grid": {
+        "model__C": [
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ]
+      },
+      "inner_balanced_accuracy": 0.6159136736360754,
+      "inner_grid_mean_balanced_accuracy": [
+        {
+          "mean": 0.6116503867323996,
+          "parameters": {
+            "model__C": 0.001
+          }
+        },
+        {
+          "mean": 0.6128225993512414,
+          "parameters": {
+            "model__C": 0.01
+          }
+        },
+        {
+          "mean": 0.6159136736360754,
+          "parameters": {
+            "model__C": 0.1
+          }
+        },
+        {
+          "mean": 0.6156435785626094,
+          "parameters": {
+            "model__C": 1.0
+          }
+        }
+      ],
+      "model_file": "residual_pca4_logistic_s42.joblib",
+      "model_sha256": "e09cae71a23b91c1c22557f3bfda805e9449ee3d2cf4aa59c1233d3020b4c63c",
+      "name": "residual_pca4_logistic_s42",
+      "selected_parameters": {
+        "model__C": 0.1
+      },
+      "specification": {
+        "dimensions": 4,
+        "family": "logistic",
+        "name": "residual_pca4_logistic_s42",
+        "representation": "residual",
+        "role": "secondary",
+        "seed": 42
+      }
+    },
+    {
+      "diagnostics": {
+        "convergence_warning_count": 0,
+        "model": {
+          "depth": 1,
+          "device": "default.qubit",
+          "entangle": true,
+          "minimum_training_eigenvalue": -8.677457743009824e-15,
+          "off_diagonal_kernel_mean": 0.13769762103352493,
+          "off_diagonal_kernel_std": 0.18777356715054788,
+          "pennylane_version": "0.45.1",
+          "qubits": 4,
+          "refit_training_state_vectors": 432,
+          "shots": null,
+          "training_kernel_entries": 186624
+        },
+        "pca_explained_variance_ratio": [
+          0.273557474912693,
+          0.023378936376191987,
+          0.02152280258803006,
+          0.018205055180315705,
+          0.015024725679146634,
+          0.013990869058604048,
+          0.011228243851822679,
+          0.00998284796903272
+        ],
+        "training_representation_sha256": "d7bdeb91c0247940787d6850f884151fd8e077e72ed0ecb05d482667654475d8"
+      },
+      "grid": {
+        "model__C": [
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ],
+        "model__depth": [
+          1,
+          2
+        ]
+      },
+      "inner_balanced_accuracy": 0.5768592771341309,
+      "inner_grid_mean_balanced_accuracy": [
+        {
+          "mean": 0.5629954576148537,
+          "parameters": {
+            "model__C": 0.1,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.5,
+          "parameters": {
+            "model__C": 0.1,
+            "model__depth": 2
+          }
+        },
+        {
+          "mean": 0.5672062979368163,
+          "parameters": {
+            "model__C": 1.0,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.534402544702909,
+          "parameters": {
+            "model__C": 1.0,
+            "model__depth": 2
+          }
+        },
+        {
+          "mean": 0.5768592771341309,
+          "parameters": {
+            "model__C": 10.0,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.4850333779470288,
+          "parameters": {
+            "model__C": 10.0,
+            "model__depth": 2
+          }
+        },
+        {
+          "mean": 0.5322466460848451,
+          "parameters": {
+            "model__C": 100.0,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.5082080665708534,
+          "parameters": {
+            "model__C": 100.0,
+            "model__depth": 2
+          }
+        }
+      ],
+      "model_file": "raw_pca4_quantum_s137.joblib",
+      "model_sha256": "131ec0acafe9ab3f9e5de803cdda36ce7af74fb498bcfcf1e1c196c8bf6253ba",
+      "name": "raw_pca4_quantum_s137",
+      "selected_parameters": {
+        "model__C": 10.0,
+        "model__depth": 1
+      },
+      "specification": {
+        "dimensions": 4,
+        "family": "quantum",
+        "name": "raw_pca4_quantum_s137",
+        "representation": "raw",
+        "role": "sensitivity",
+        "seed": 137
+      }
+    },
+    {
+      "diagnostics": {
+        "convergence_warning_count": 0,
+        "pca_explained_variance_ratio": [
+          0.273557474912693,
+          0.023378936376191987,
+          0.02152280258803006,
+          0.018205055180315705,
+          0.015024725679146634,
+          0.013990869058604048,
+          0.011228243851822679,
+          0.00998284796903272
+        ],
+        "training_representation_sha256": "d7bdeb91c0247940787d6850f884151fd8e077e72ed0ecb05d482667654475d8"
+      },
+      "grid": {
+        "model__C": [
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ]
+      },
+      "inner_balanced_accuracy": 0.591382313776745,
+      "inner_grid_mean_balanced_accuracy": [
+        {
+          "mean": 0.591382313776745,
+          "parameters": {
+            "model__C": 0.001
+          }
+        },
+        {
+          "mean": 0.5850728928605825,
+          "parameters": {
+            "model__C": 0.01
+          }
+        },
+        {
+          "mean": 0.5803660360469841,
+          "parameters": {
+            "model__C": 0.1
+          }
+        },
+        {
+          "mean": 0.5810574794350566,
+          "parameters": {
+            "model__C": 1.0
+          }
+        }
+      ],
+      "model_file": "raw_pca4_logistic_s137.joblib",
+      "model_sha256": "38ec849e95efa4b0144f3f425b7e73a61f46c8a5167faf031bd41350e266af50",
+      "name": "raw_pca4_logistic_s137",
+      "selected_parameters": {
+        "model__C": 0.001
+      },
+      "specification": {
+        "dimensions": 4,
+        "family": "logistic",
+        "name": "raw_pca4_logistic_s137",
+        "representation": "raw",
+        "role": "sensitivity",
+        "seed": 137
+      }
+    },
+    {
+      "diagnostics": {
+        "convergence_warning_count": 0,
+        "pca_explained_variance_ratio": [
+          0.273557474912693,
+          0.023378936376191987,
+          0.02152280258803006,
+          0.018205055180315705,
+          0.015024725679146634,
+          0.013990869058604048,
+          0.011228243851822679,
+          0.00998284796903272
+        ],
+        "training_representation_sha256": "d7bdeb91c0247940787d6850f884151fd8e077e72ed0ecb05d482667654475d8"
+      },
+      "grid": {
+        "model__C": [
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ],
+        "model__gamma": [
+          0.025,
+          0.25,
+          2.5
+        ]
+      },
+      "inner_balanced_accuracy": 0.5837960247516452,
+      "inner_grid_mean_balanced_accuracy": [
+        {
+          "mean": 0.5564903282110253,
+          "parameters": {
+            "model__C": 0.1,
+            "model__gamma": 0.025
+          }
+        },
+        {
+          "mean": 0.5791723518816356,
+          "parameters": {
+            "model__C": 0.1,
+            "model__gamma": 0.25
+          }
+        },
+        {
+          "mean": 0.5,
+          "parameters": {
+            "model__C": 0.1,
+            "model__gamma": 2.5
+          }
+        },
+        {
+          "mean": 0.5837960247516452,
+          "parameters": {
+            "model__C": 1.0,
+            "model__gamma": 0.025
+          }
+        },
+        {
+          "mean": 0.581658445925046,
+          "parameters": {
+            "model__C": 1.0,
+            "model__gamma": 0.25
+          }
+        },
+        {
+          "mean": 0.5666739742604605,
+          "parameters": {
+            "model__C": 1.0,
+            "model__gamma": 2.5
+          }
+        },
+        {
+          "mean": 0.5714917220445528,
+          "parameters": {
+            "model__C": 10.0,
+            "model__gamma": 0.025
+          }
+        },
+        {
+          "mean": 0.5633153977804205,
+          "parameters": {
+            "model__C": 10.0,
+            "model__gamma": 0.25
+          }
+        },
+        {
+          "mean": 0.5324628995374807,
+          "parameters": {
+            "model__C": 10.0,
+            "model__gamma": 2.5
+          }
+        },
+        {
+          "mean": 0.5545759117252315,
+          "parameters": {
+            "model__C": 100.0,
+            "model__gamma": 0.025
+          }
+        },
+        {
+          "mean": 0.547692703470072,
+          "parameters": {
+            "model__C": 100.0,
+            "model__gamma": 0.25
+          }
+        },
+        {
+          "mean": 0.5254620352332456,
+          "parameters": {
+            "model__C": 100.0,
+            "model__gamma": 2.5
+          }
+        }
+      ],
+      "model_file": "raw_pca4_rbf_s137.joblib",
+      "model_sha256": "253c05bf4173183fd371d9ed842662e5ffa002ab1b7ab6da3ee47b007b579c54",
+      "name": "raw_pca4_rbf_s137",
+      "selected_parameters": {
+        "model__C": 1.0,
+        "model__gamma": 0.025
+      },
+      "specification": {
+        "dimensions": 4,
+        "family": "rbf",
+        "name": "raw_pca4_rbf_s137",
+        "representation": "raw",
+        "role": "sensitivity",
+        "seed": 137
+      }
+    },
+    {
+      "diagnostics": {
+        "convergence_warning_count": 0,
+        "model": {
+          "depth": 1,
+          "device": "default.qubit",
+          "entangle": true,
+          "minimum_training_eigenvalue": -7.781885751291237e-15,
+          "off_diagonal_kernel_mean": 0.13769308609866618,
+          "off_diagonal_kernel_std": 0.18777487166575055,
+          "pennylane_version": "0.45.1",
+          "qubits": 4,
+          "refit_training_state_vectors": 432,
+          "shots": null,
+          "training_kernel_entries": 186624
+        },
+        "pca_explained_variance_ratio": [
+          0.2735574749126938,
+          0.02337893470860338,
+          0.021522766604211884,
+          0.018205084860944517,
+          0.01502259755320965,
+          0.013987856210901775,
+          0.011222757482176124,
+          0.009979066362963696
+        ],
+        "training_representation_sha256": "4d9def6b017169f374b8d603295b97fef6325fdd2a590dbd451ee22d5ab1770e"
+      },
+      "grid": {
+        "model__C": [
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ],
+        "model__depth": [
+          1,
+          2
+        ]
+      },
+      "inner_balanced_accuracy": 0.5789426104674642,
+      "inner_grid_mean_balanced_accuracy": [
+        {
+          "mean": 0.5629954576148537,
+          "parameters": {
+            "model__C": 0.1,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.5,
+          "parameters": {
+            "model__C": 0.1,
+            "model__depth": 2
+          }
+        },
+        {
+          "mean": 0.5672062979368163,
+          "parameters": {
+            "model__C": 1.0,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.534402544702909,
+          "parameters": {
+            "model__C": 1.0,
+            "model__depth": 2
+          }
+        },
+        {
+          "mean": 0.5789426104674642,
+          "parameters": {
+            "model__C": 10.0,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.4875042850090405,
+          "parameters": {
+            "model__C": 10.0,
+            "model__depth": 2
+          }
+        },
+        {
+          "mean": 0.5324065072340184,
+          "parameters": {
+            "model__C": 100.0,
+            "model__depth": 1
+          }
+        },
+        {
+          "mean": 0.5063354073948234,
+          "parameters": {
+            "model__C": 100.0,
+            "model__depth": 2
+          }
+        }
+      ],
+      "model_file": "raw_pca4_quantum_s2026.joblib",
+      "model_sha256": "9cb02afbe484d59528a0727d11e671badc4e6c37b593d6aa8120705d84e4040d",
+      "name": "raw_pca4_quantum_s2026",
+      "selected_parameters": {
+        "model__C": 10.0,
+        "model__depth": 1
+      },
+      "specification": {
+        "dimensions": 4,
+        "family": "quantum",
+        "name": "raw_pca4_quantum_s2026",
+        "representation": "raw",
+        "role": "sensitivity",
+        "seed": 2026
+      }
+    },
+    {
+      "diagnostics": {
+        "convergence_warning_count": 0,
+        "pca_explained_variance_ratio": [
+          0.2735574749126938,
+          0.02337893470860338,
+          0.021522766604211884,
+          0.018205084860944517,
+          0.01502259755320965,
+          0.013987856210901775,
+          0.011222757482176124,
+          0.009979066362963696
+        ],
+        "training_representation_sha256": "4d9def6b017169f374b8d603295b97fef6325fdd2a590dbd451ee22d5ab1770e"
+      },
+      "grid": {
+        "model__C": [
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ]
+      },
+      "inner_balanced_accuracy": 0.591382313776745,
+      "inner_grid_mean_balanced_accuracy": [
+        {
+          "mean": 0.591382313776745,
+          "parameters": {
+            "model__C": 0.001
+          }
+        },
+        {
+          "mean": 0.5871562261939159,
+          "parameters": {
+            "model__C": 0.01
+          }
+        },
+        {
+          "mean": 0.5829301386110867,
+          "parameters": {
+            "model__C": 0.1
+          }
+        },
+        {
+          "mean": 0.5810574794350566,
+          "parameters": {
+            "model__C": 1.0
+          }
+        }
+      ],
+      "model_file": "raw_pca4_logistic_s2026.joblib",
+      "model_sha256": "e119631f51aea5eff1fa31feef995fa5a26513ddf20e3b6a987ac301ceac1791",
+      "name": "raw_pca4_logistic_s2026",
+      "selected_parameters": {
+        "model__C": 0.001
+      },
+      "specification": {
+        "dimensions": 4,
+        "family": "logistic",
+        "name": "raw_pca4_logistic_s2026",
+        "representation": "raw",
+        "role": "sensitivity",
+        "seed": 2026
+      }
+    },
+    {
+      "diagnostics": {
+        "convergence_warning_count": 0,
+        "pca_explained_variance_ratio": [
+          0.2735574749126938,
+          0.02337893470860338,
+          0.021522766604211884,
+          0.018205084860944517,
+          0.01502259755320965,
+          0.013987856210901775,
+          0.011222757482176124,
+          0.009979066362963696
+        ],
+        "training_representation_sha256": "4d9def6b017169f374b8d603295b97fef6325fdd2a590dbd451ee22d5ab1770e"
+      },
+      "grid": {
+        "model__C": [
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ],
+        "model__gamma": [
+          0.025,
+          0.25,
+          2.5
+        ]
+      },
+      "inner_balanced_accuracy": 0.5837960247516452,
+      "inner_grid_mean_balanced_accuracy": [
+        {
+          "mean": 0.5564903282110253,
+          "parameters": {
+            "model__C": 0.1,
+            "model__gamma": 0.025
+          }
+        },
+        {
+          "mean": 0.5791723518816356,
+          "parameters": {
+            "model__C": 0.1,
+            "model__gamma": 0.25
+          }
+        },
+        {
+          "mean": 0.5,
+          "parameters": {
+            "model__C": 0.1,
+            "model__gamma": 2.5
+          }
+        },
+        {
+          "mean": 0.5837960247516452,
+          "parameters": {
+            "model__C": 1.0,
+            "model__gamma": 0.025
+          }
+        },
+        {
+          "mean": 0.581658445925046,
+          "parameters": {
+            "model__C": 1.0,
+            "model__gamma": 0.25
+          }
+        },
+        {
+          "mean": 0.5666739742604605,
+          "parameters": {
+            "model__C": 1.0,
+            "model__gamma": 2.5
+          }
+        },
+        {
+          "mean": 0.5714917220445528,
+          "parameters": {
+            "model__C": 10.0,
+            "model__gamma": 0.025
+          }
+        },
+        {
+          "mean": 0.5633153977804205,
+          "parameters": {
+            "model__C": 10.0,
+            "model__gamma": 0.25
+          }
+        },
+        {
+          "mean": 0.5324628995374807,
+          "parameters": {
+            "model__C": 10.0,
+            "model__gamma": 2.5
+          }
+        },
+        {
+          "mean": 0.5545759117252315,
+          "parameters": {
+            "model__C": 100.0,
+            "model__gamma": 0.025
+          }
+        },
+        {
+          "mean": 0.541063560255563,
+          "parameters": {
+            "model__C": 100.0,
+            "model__gamma": 0.25
+          }
+        },
+        {
+          "mean": 0.5280261377973482,
+          "parameters": {
+            "model__C": 100.0,
+            "model__gamma": 2.5
+          }
+        }
+      ],
+      "model_file": "raw_pca4_rbf_s2026.joblib",
+      "model_sha256": "2a44ffa14f7c976ad0325c1d0f114771439796a745ffd5bbf711cd8f3297b845",
+      "name": "raw_pca4_rbf_s2026",
+      "selected_parameters": {
+        "model__C": 1.0,
+        "model__gamma": 0.025
+      },
+      "specification": {
+        "dimensions": 4,
+        "family": "rbf",
+        "name": "raw_pca4_rbf_s2026",
+        "representation": "raw",
+        "role": "sensitivity",
+        "seed": 2026
+      }
+    }
+  ],
+  "numpy_version": "2.4.6",
+  "protocol_canonical_sha256": "c9111aff2c158fbd37bbf2e10c17c8ff3aae4681a21a5ad9e5b1e02281042a78",
+  "protocol_version": "abide-confirmation-v1",
+  "purpose": "confirmation_lock",
+  "python_version": "3.11.15",
+  "run_finished_utc": "2026-11-27T11:52:34.985790+00:00",
+  "run_started_utc": "2026-11-27T11:50:00.450680+00:00",
+  "sklearn_version": "1.9.1",
+  "source_sha256": {
+    "__init__.py": "0fec92d3b6f0c51c7b4594d3644226aa0afc8489cf640bc61951ae6e74bea568",
+    "baselines.py": "e0431851e6be93934bab8a6d2001c56a89b76fd125998e6204e3f532bcbb19f2",
+    "confirmation.py": "158286ac732c381baf6d316f63dd7f71f59b2c15188058999c12ea91fd61693f",
+    "confirmation_stats.py": "2159cbfa398dee3a0b41a4063b93858f92e2dbffebe4228df6686165d85dae42",
+    "covariation.py": "69f9c228ee4ed21abf191e2ec3681f63b7aaac46fc9cd91d3218db2f08e5390b",
+    "data/__init__.py": "5ac8cb992062e110f0e6b5fcce8cfd7b072303c635ff7dae44a78ca3ef21d6c3",
+    "data/abide.py": "b6b0ddd7ac558144bcf23b084f967fca6c65ec66aabf1036a245c076b60d2eff",
+    "data/cohort.py": "d6d54f33ec7e0b244044ec5333101f3692ba0e2c2a56a826bf0e9a5aa8b37957",
+    "data/connectivity.py": "fa642a179b86b07fde15be60b192e281cfc79e61f790600981ed47729933991e",
+    "data/dataset.py": "9a71a9e31d017181e26ed42642a22b3052b320d60631bb49ee2fcf2ff4c0cdc3",
+    "data/smoke.py": "1ab11f8cd04a5cd98e556e1c440b37e1c478581a06fe71efc56b06fd248f858f",
+    "data/splits.py": "d36ae5d4adf916b553b434108f02c2aa0ac0c5951e640b71a309a95ecccb66c1",
+    "evaluation.py": "9629daea9bf1f0453b08f49bdc57142d18ca379d073de1061dea0d436445b3be",
+    "experiments.py": "0c36b19d70d31e61c1b5832b84936eea482b86d979cde713c603be0da4b1339a",
+    "graph_encoder.py": "a7e9ca4131102360730f76f106b4de3c1e45915620947cde2c2b90ca92a32f91",
+    "graph_experiment.py": "c9c868a3c617ad4f1d5d96df407c2beb43c3b3b2cc8804baa1072f5ebf65fbcf",
+    "permutation.py": "fb64d163c52529974b3d235a55ce07c8d47ce982a7c9ede915de9c6a778acf0a",
+    "provenance.py": "2e2e5a1a38599210eeeceec1c8384d2700906712cd53793acb38b1515da658fc",
+    "quantum_kernels.py": "ac8863b8a7a09ddc17735978b692d4cf60ddca9d54dbfc80866f6cf32565ec02",
+    "readouts.py": "f379dc146ba44c1e312e4d6b72b493040930de0bb9427f95ce22d8ebc1e34821",
+    "representations.py": "97d8058e7845c6440d7da767a8cccb74c4b229b38ba7d77b3682a4e70f828173",
+    "variational.py": "c44bc27fcf7cf13c06b2534933e733320e9422b69c03d8ab5596196eddcbed4c",
+    "variational_experiment.py": "61804fc302079ea5b111cc87827c73b4695fc858c027315c586371183010f85d"
+  },
+  "source_snapshot_sha256": "392a619be0f8e9b850e739ac843aa17b9f6f952a42d2a52ce97236fb816656ce"
+}
