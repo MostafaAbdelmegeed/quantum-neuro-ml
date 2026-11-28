@@ -22,3 +22,12 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Research working files (the report, bibliography and calculations are tracked)
+/research/**/plan.md
+/research/**/tools.md
+/research/**/search-log.md
+/research/**/citations.md
+/research/**/findings/*.md
+/research/**/findings/*.bib
+/research/**/papers/

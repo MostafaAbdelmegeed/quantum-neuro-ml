@@ -1,0 +1,52 @@
+== (a) precision, n=104, 52/52 ==
+BA=0.6: normal SE=0.0480 CI width=0.188 (+-0.094); AUC(binormal)=0.640 HM SE=0.0541 width=0.212; strat-bootstrap sim mean width BA=0.182 AUC=0.208
+BA=0.65: normal SE=0.0468 CI width=0.183 (+-0.092); AUC(binormal)=0.707 HM SE=0.0508 width=0.199; strat-bootstrap sim mean width BA=0.179 AUC=0.193
+BA=0.69: normal SE=0.0454 CI width=0.178 (+-0.089); AUC(binormal)=0.758 HM SE=0.0472 width=0.185; strat-bootstrap sim mean width BA=0.174 AUC=0.181
+
+== H1 power: one-sided test of BA>0.5, normal approx under null SE, 52/52 ==
+null SE of BA = 0.0490
+true BA=0.55 alpha(one-sided)=0.05: power=0.257
+true BA=0.55 alpha(one-sided)=0.025: power=0.199
+true BA=0.6 alpha(one-sided)=0.05: power=0.649
+true BA=0.6 alpha(one-sided)=0.025: power=0.574
+true BA=0.65 alpha(one-sided)=0.05: power=0.928
+true BA=0.65 alpha(one-sided)=0.025: power=0.892
+true BA=0.69 alpha(one-sided)=0.05: power=0.990
+true BA=0.69 alpha(one-sided)=0.025: power=0.984
+label-permutation test: power at true BA .65 (a=.025 one-sided)=0.807; null type I perm=0.027 normal=0.057 (R=300)
+
+== (b) paired power: true BA diff 0.05 (accuracy diff = BA diff with balanced classes) ==
+discordance=0.2: power exact McNemar=0.144 mid-p=0.188; type I (delta=0) exact=0.026 mid-p=0.044
+discordance=0.25: power exact McNemar=0.117 mid-p=0.153; type I (delta=0) exact=0.032 mid-p=0.048
+discordance=0.3: power exact McNemar=0.110 mid-p=0.145; type I (delta=0) exact=0.031 mid-p=0.044
+discordance=0.35: power exact McNemar=0.102 mid-p=0.128; type I (delta=0) exact=0.033 mid-p=0.046
+discordance=0.2: paired class-stratified bootstrap 95% pct CI excludes 0 (two-sided) power=0.237
+discordance=0.3: paired class-stratified bootstrap 95% pct CI excludes 0 (two-sided) power=0.143
+one-sided exact McNemar alpha=.025:
+  D=0.2: power=0.149
+  D=0.3: power=0.115
+
+DeLong power (binormal, within-class score correlation rho), two-sided alpha=.05
+BA 0.645 vs 0.595 (AUC 0.701 vs 0.633, diff 0.067) rho=0.3: DeLong power=0.191, type I=0.045
+BA 0.645 vs 0.595 (AUC 0.701 vs 0.633, diff 0.067) rho=0.5: DeLong power=0.241, type I=0.049
+BA 0.645 vs 0.595 (AUC 0.701 vs 0.633, diff 0.067) rho=0.7: DeLong power=0.348, type I=0.050
+BA 0.69 vs 0.64 (AUC 0.758 vs 0.694, diff 0.065) rho=0.3: DeLong power=0.209, type I=0.057
+BA 0.69 vs 0.64 (AUC 0.758 vs 0.694, diff 0.065) rho=0.5: DeLong power=0.248, type I=0.042
+BA 0.69 vs 0.64 (AUC 0.758 vs 0.694, diff 0.065) rho=0.7: DeLong power=0.384, type I=0.057
+
+== (c) design effect ==
+assumed site sizes [5, 6, 8, 10, 10, 12, 12, 13, 14, 14] 104
+ICC=0.0: DEFF=1+(m-1)ICC=1.00, CI width inflation x1.00
+ICC=0.02: DEFF=1+(m-1)ICC=1.21, CI width inflation x1.10
+ICC=0.05: DEFF=1+(m-1)ICC=1.51, CI width inflation x1.23
+ICC=0.1: DEFF=1+(m-1)ICC=2.03, CI width inflation x1.42
+ICC=0.0: coverage participant-bootstrap=0.938 (width 0.179); site-cluster bootstrap, 10 sites=0.907 (width 0.170)
+ICC=0.05: coverage participant-bootstrap=0.907 (width 0.179); site-cluster bootstrap, 10 sites=0.900 (width 0.205)
+ICC=0.15: coverage participant-bootstrap=0.752 (width 0.177); site-cluster bootstrap, 10 sites=0.897 (width 0.264)
+
+== (f) prevalence invariance (sens .70, spec .65) ==
+prev=0.3: accuracy=0.665, BA=0.675
+prev=0.45: accuracy=0.673, BA=0.675
+prev=0.5: accuracy=0.675, BA=0.675
+prev=0.55: accuracy=0.677, BA=0.675
+prev=0.7: accuracy=0.685, BA=0.675

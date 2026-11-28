@@ -1,0 +1,55 @@
+{
+  "audit": "passed",
+  "experiment_sha256": "cd2cff6ef0a138d7c54313629c384b04806ae23922a60e874d50d61f81bcd00d",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "outcome": "inconclusive",
+      "tested": true
+    },
+    {
+      "id": "H2",
+      "outcome": "not_tested",
+      "tested": false
+    },
+    {
+      "id": "H3",
+      "outcome": "not_tested",
+      "tested": false
+    }
+  ],
+  "lockfile_sha256": "1eaef8a7bcc8ddeec2c1eaf41764dd3e7fccbfca35af612dbbc9bf4f933b9502",
+  "models": 17,
+  "prediction_rows": 1411,
+  "run_finished_utc": "2026-11-27T11:55:28.930005+00:00",
+  "run_started_utc": "2026-11-27T11:55:25.914498+00:00",
+  "scope": "Receipts, re-prediction from locked files, metrics and exact tests recomputed independently; bootstrap intervals and shot-noise draws are not recomputed",
+  "script_sha256": "01e665265c64605184f41d81f2088540eb39fb87a59815c52cc1ecef043b971d",
+  "source_sha256": {
+    "__init__.py": "0fec92d3b6f0c51c7b4594d3644226aa0afc8489cf640bc61951ae6e74bea568",
+    "baselines.py": "e0431851e6be93934bab8a6d2001c56a89b76fd125998e6204e3f532bcbb19f2",
+    "confirmation.py": "158286ac732c381baf6d316f63dd7f71f59b2c15188058999c12ea91fd61693f",
+    "confirmation_stats.py": "2159cbfa398dee3a0b41a4063b93858f92e2dbffebe4228df6686165d85dae42",
+    "covariation.py": "69f9c228ee4ed21abf191e2ec3681f63b7aaac46fc9cd91d3218db2f08e5390b",
+    "data/__init__.py": "5ac8cb992062e110f0e6b5fcce8cfd7b072303c635ff7dae44a78ca3ef21d6c3",
+    "data/abide.py": "b6b0ddd7ac558144bcf23b084f967fca6c65ec66aabf1036a245c076b60d2eff",
+    "data/cohort.py": "d6d54f33ec7e0b244044ec5333101f3692ba0e2c2a56a826bf0e9a5aa8b37957",
+    "data/connectivity.py": "fa642a179b86b07fde15be60b192e281cfc79e61f790600981ed47729933991e",
+    "data/dataset.py": "9a71a9e31d017181e26ed42642a22b3052b320d60631bb49ee2fcf2ff4c0cdc3",
+    "data/smoke.py": "1ab11f8cd04a5cd98e556e1c440b37e1c478581a06fe71efc56b06fd248f858f",
+    "data/splits.py": "d36ae5d4adf916b553b434108f02c2aa0ac0c5951e640b71a309a95ecccb66c1",
+    "evaluation.py": "9629daea9bf1f0453b08f49bdc57142d18ca379d073de1061dea0d436445b3be",
+    "experiments.py": "0c36b19d70d31e61c1b5832b84936eea482b86d979cde713c603be0da4b1339a",
+    "graph_encoder.py": "a7e9ca4131102360730f76f106b4de3c1e45915620947cde2c2b90ca92a32f91",
+    "graph_experiment.py": "c9c868a3c617ad4f1d5d96df407c2beb43c3b3b2cc8804baa1072f5ebf65fbcf",
+    "permutation.py": "fb64d163c52529974b3d235a55ce07c8d47ce982a7c9ede915de9c6a778acf0a",
+    "provenance.py": "2e2e5a1a38599210eeeceec1c8384d2700906712cd53793acb38b1515da658fc",
+    "quantum_kernels.py": "ac8863b8a7a09ddc17735978b692d4cf60ddca9d54dbfc80866f6cf32565ec02",
+    "readouts.py": "f379dc146ba44c1e312e4d6b72b493040930de0bb9427f95ce22d8ebc1e34821",
+    "representations.py": "97d8058e7845c6440d7da767a8cccb74c4b229b38ba7d77b3682a4e70f828173",
+    "variational.py": "c44bc27fcf7cf13c06b2534933e733320e9422b69c03d8ab5596196eddcbed4c",
+    "variational_experiment.py": "61804fc302079ea5b111cc87827c73b4695fc858c027315c586371183010f85d"
+  },
+  "source_snapshot_sha256": "4ff23d848f5dee4eb8989d2897b6298c651c45b415dcebac69230c1c351e97d1",
+  "subjects": 83
+}

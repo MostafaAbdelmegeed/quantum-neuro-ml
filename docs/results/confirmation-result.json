@@ -1,0 +1,2274 @@
+{
+  "acquisition_groups": [
+    "CALTECH",
+    "KKI",
+    "MAX_MUN",
+    "OLIN",
+    "PITT",
+    "SBL",
+    "SDSU",
+    "STANFORD"
+  ],
+  "autism": 37,
+  "best_classical": {
+    "candidates": {
+      "raw_pca4_forest_s42": 0.6147555517734495,
+      "raw_pca4_laplacian_s42": 0.6067250263197379,
+      "raw_pca4_logistic_s42": 0.591382313776745,
+      "raw_pca4_rbf_s42": 0.5858285450768483
+    },
+    "inner_balanced_accuracy": 0.6147555517734495,
+    "name": "raw_pca4_forest_s42"
+  },
+  "confirmation_dataset_sha256": "0e074472af725fdcc1fd4f6df84d73a6fc72df0add73dc1256d7b71c4b0e5f79",
+  "control": 46,
+  "covariate_shift": {
+    "confirmation": {
+      "age": {
+        "max": 56.2,
+        "mean": 15.4097843373494,
+        "min": 8.2
+      },
+      "mean_fd": {
+        "max": 0.1990339599,
+        "mean": 0.09088694947108433,
+        "min": 0.0179937252
+      },
+      "sex_code_2": 20
+    },
+    "development": {
+      "age": {
+        "max": 50.2231,
+        "mean": 16.357721064814815,
+        "min": 6.47
+      },
+      "mean_fd": {
+        "max": 0.1991687796,
+        "mean": 0.07440304787916666,
+        "min": 0.0161171065
+      },
+      "sex_code_2": 79
+    }
+  },
+  "experiment_sha256": "509a3611a69a482faa6c780f363fa2a6c75638e9a7344c400e36b569d761bcf4",
+  "exported_from": {
+    "report_sha256": "9d5fdc6ad5a7323d69ae77e18f47c3e3035632a482cfc139295fc5653741bc0d",
+    "run_finished_utc": "2026-11-27T11:55:18.176073+00:00",
+    "run_started_utc": "2026-11-27T11:54:46.064678+00:00",
+    "source_snapshot_sha256": "e488d35d786848de0a5b3dd784da196a3d4b6958056a41d0a76ce3098016e050"
+  },
+  "hypotheses": [
+    {
+      "alpha": 0.025,
+      "conservative_interval_95": [
+        0.5038190364277321,
+        0.7341269841269842
+      ],
+      "gate": null,
+      "id": "H1",
+      "model": "full_edge_logistic",
+      "outcome": "inconclusive",
+      "result": {
+        "balanced_accuracy": 0.6069330199764982,
+        "one_sided_p": 0.042383646504076465,
+        "predicted_positive": 44,
+        "true_positives": 24
+      },
+      "statement": "The locked full-edge logistic model has pooled balanced accuracy above 0.5",
+      "test": "above_chance_exact",
+      "tested": true
+    },
+    {
+      "alpha": 0.025,
+      "bayesian": {
+        "credible_95": [
+          -0.005911639453976258,
+          0.20567849692127355
+        ],
+        "posterior_mean": 0.09752898782721384,
+        "probability_above_rope": 0.8979,
+        "probability_below_rope": 0.0081,
+        "probability_in_rope": 0.094,
+        "rope_half_width": 0.03
+      },
+      "comparator": "raw_pca4_logistic_s42",
+      "difference_interval_95": [
+        -0.007931844888366624,
+        0.20564042303172736
+      ],
+      "gate": "H1",
+      "id": "H2",
+      "model": "raw_pca4_quantum_s42",
+      "outcome": "not_tested",
+      "resolved_comparator": "raw_pca4_logistic_s42",
+      "result": {
+        "difference": 0.09753231492361925,
+        "discordant_autism": 10,
+        "discordant_control": 10,
+        "first_only_correct": 14,
+        "one_sided_mid_p": 0.03917694091796873,
+        "one_sided_p": 0.04604339599609372,
+        "second_only_correct": 6,
+        "two_sided_p": 0.09208679199218747
+      },
+      "statement": "The locked PCA4 quantum kernel has higher pooled balanced accuracy than the matched PCA4 logistic model",
+      "test": "paired_ba_exact",
+      "tested": false
+    },
+    {
+      "alpha": 0.025,
+      "bayesian": {
+        "credible_95": [
+          -0.06296532024504195,
+          0.14927519245855014
+        ],
+        "posterior_mean": 0.045230184373886324,
+        "probability_above_rope": 0.6139,
+        "probability_below_rope": 0.0811,
+        "probability_in_rope": 0.305,
+        "rope_half_width": 0.03
+      },
+      "comparator": "best_classical",
+      "difference_interval_95": [
+        -0.06257344300822565,
+        0.15129259694477093
+      ],
+      "gate": "H2",
+      "id": "H3",
+      "model": "raw_pca4_quantum_s42",
+      "outcome": "not_tested",
+      "resolved_comparator": "raw_pca4_forest_s42",
+      "result": {
+        "difference": 0.04582843713278495,
+        "discordant_autism": 13,
+        "discordant_control": 6,
+        "first_only_correct": 11,
+        "one_sided_mid_p": 0.1932916641235352,
+        "one_sided_p": 0.20351982116699224,
+        "second_only_correct": 8,
+        "two_sided_p": 0.4070396423339846
+      },
+      "statement": "The locked PCA4 quantum kernel has higher pooled balanced accuracy than the best declared classical PCA4 model, chosen by inner CV before unblinding",
+      "test": "paired_ba_exact",
+      "tested": false
+    }
+  ],
+  "kernel_diagnostics_at_lock": {
+    "geometric_difference_classical_given_quantum": {
+      "raw_pca4_laplacian_s42_vs_raw_pca4_quantum_s42": 23.35120454658444,
+      "raw_pca4_product_s42_vs_raw_pca4_quantum_s42": 46.7238660101896,
+      "raw_pca4_rbf_s42_vs_raw_pca4_quantum_s42": 50.26820961810477
+    },
+    "kernels": {
+      "raw_pca4_laplacian_s42": {
+        "centered_target_alignment": 0.03196670130936246,
+        "effective_rank": 2.2983427635543343,
+        "off_diagonal_mean": 0.8667372955703126,
+        "off_diagonal_std": 0.04884293599675596
+      },
+      "raw_pca4_product_s42": {
+        "centered_target_alignment": 0.027974806371942173,
+        "effective_rank": 31.47279941946276,
+        "off_diagonal_mean": 0.13248501174291197,
+        "off_diagonal_std": 0.1959093126132711
+      },
+      "raw_pca4_quantum_s42": {
+        "centered_target_alignment": 0.03121930619617056,
+        "effective_rank": 36.18698496246252,
+        "off_diagonal_mean": 0.13770306067433283,
+        "off_diagonal_std": 0.1877776026567056
+      },
+      "raw_pca4_rbf_s42": {
+        "centered_target_alignment": 0.03111981044054172,
+        "effective_rank": 2.891357297544325,
+        "off_diagonal_mean": 0.7412248923510868,
+        "off_diagonal_std": 0.14820876737428385
+      }
+    },
+    "regularization": 0.001
+  },
+  "lock_report_sha256": "1411c747222a99c08142bd7fad28f8a2ebdd93d5cdb2b406deb5f2a4d9f2486d",
+  "lockfile_sha256": "1eaef8a7bcc8ddeec2c1eaf41764dd3e7fccbfca35af612dbbc9bf4f933b9502",
+  "paired_comparisons": {
+    "full_edge_logistic_minus_covariates_logistic": {
+      "auroc_delong": {
+        "auroc_first": 0.6938895417156287,
+        "auroc_second": 0.5810810810810809,
+        "difference": 0.11280846063454775,
+        "one_sided_p": 0.06961763758096481,
+        "standard_error": 0.07629179190485379,
+        "two_sided_p": 0.13923527516192963,
+        "z": 1.4786447901923079
+      },
+      "balanced_accuracy": {
+        "difference": 0.040834312573442944,
+        "difference_95_stratified_bootstrap": [
+          -0.08901292596944765,
+          0.17626321974148051
+        ],
+        "discordant_autism": 15,
+        "discordant_control": 17,
+        "first_only_correct": 18,
+        "one_sided_mid_p": 0.28064629621803755,
+        "one_sided_p": 0.28991756122559303,
+        "second_only_correct": 14,
+        "two_sided_p": 0.5798351224511862
+      }
+    },
+    "full_edge_logistic_minus_raw_pca4_quantum_s42": {
+      "auroc_delong": {
+        "auroc_first": 0.6938895417156287,
+        "auroc_second": 0.6427732079905992,
+        "difference": 0.05111633372502944,
+        "one_sided_p": 0.25129140024028895,
+        "standard_error": 0.07624393930049125,
+        "two_sided_p": 0.5025828004805779,
+        "z": 0.670431436177119
+      },
+      "balanced_accuracy": {
+        "difference": -0.04876615746180968,
+        "difference_95_stratified_bootstrap": [
+          -0.17596944770857814,
+          0.07873090481786138
+        ],
+        "discordant_autism": 14,
+        "discordant_control": 14,
+        "first_only_correct": 12,
+        "one_sided_mid_p": 0.7708673980087039,
+        "one_sided_p": 0.787664748728275,
+        "second_only_correct": 16,
+        "two_sided_p": 0.4918599054217337
+      }
+    },
+    "full_edge_logistic_minus_residual_full_edge_logistic": {
+      "auroc_delong": {
+        "auroc_first": 0.6938895417156287,
+        "auroc_second": 0.6821386603995299,
+        "difference": 0.011750881316098805,
+        "one_sided_p": 0.3242242469614459,
+        "standard_error": 0.025774075908436698,
+        "two_sided_p": 0.6484484939228918,
+        "z": 0.4559186276103252
+      },
+      "balanced_accuracy": {
+        "difference": -0.002937720329024729,
+        "difference_95_stratified_bootstrap": [
+          -0.07873090481786127,
+          0.07549941245593428
+        ],
+        "discordant_autism": 5,
+        "discordant_control": 6,
+        "first_only_correct": 5,
+        "one_sided_mid_p": 0.5078124999999998,
+        "one_sided_p": 0.5151367187499998,
+        "second_only_correct": 6,
+        "two_sided_p": 0.9990234374999998
+      }
+    },
+    "raw_pca4_quantum_s137_minus_raw_pca4_logistic_s137": {
+      "auroc_delong": {
+        "auroc_first": 0.6421856639247944,
+        "auroc_second": 0.5957696827262045,
+        "difference": 0.04641598119858992,
+        "one_sided_p": 0.18869466026891873,
+        "standard_error": 0.05258309677858887,
+        "two_sided_p": 0.37738932053783747,
+        "z": 0.8827167672157696
+      },
+      "balanced_accuracy": {
+        "difference": 0.09753231492361925,
+        "difference_95_stratified_bootstrap": [
+          -0.007931844888366624,
+          0.20564042303172736
+        ],
+        "discordant_autism": 10,
+        "discordant_control": 10,
+        "first_only_correct": 14,
+        "one_sided_mid_p": 0.03917694091796873,
+        "one_sided_p": 0.04604339599609372,
+        "second_only_correct": 6,
+        "two_sided_p": 0.09208679199218747
+      }
+    },
+    "raw_pca4_quantum_s2026_minus_raw_pca4_logistic_s2026": {
+      "auroc_delong": {
+        "auroc_first": 0.6427732079905992,
+        "auroc_second": 0.5951821386603994,
+        "difference": 0.04759106933019985,
+        "one_sided_p": 0.18247736777866103,
+        "standard_error": 0.05253084259286537,
+        "two_sided_p": 0.36495473555732205,
+        "z": 0.9059643245978235
+      },
+      "balanced_accuracy": {
+        "difference": 0.09753231492361925,
+        "difference_95_stratified_bootstrap": [
+          -0.007931844888366624,
+          0.20564042303172736
+        ],
+        "discordant_autism": 10,
+        "discordant_control": 10,
+        "first_only_correct": 14,
+        "one_sided_mid_p": 0.03917694091796873,
+        "one_sided_p": 0.04604339599609372,
+        "second_only_correct": 6,
+        "two_sided_p": 0.09208679199218747
+      }
+    },
+    "raw_pca4_quantum_s42_minus_raw_pca4_forest_s42": {
+      "auroc_delong": {
+        "auroc_first": 0.6427732079905992,
+        "auroc_second": 0.6160399529964748,
+        "difference": 0.026733254994124378,
+        "one_sided_p": 0.30252193872838984,
+        "standard_error": 0.05169234075843527,
+        "two_sided_p": 0.6050438774567797,
+        "z": 0.517160852108675
+      },
+      "balanced_accuracy": {
+        "difference": 0.04582843713278495,
+        "difference_95_stratified_bootstrap": [
+          -0.06257344300822565,
+          0.15129259694477093
+        ],
+        "discordant_autism": 13,
+        "discordant_control": 6,
+        "first_only_correct": 11,
+        "one_sided_mid_p": 0.1932916641235352,
+        "one_sided_p": 0.20351982116699224,
+        "second_only_correct": 8,
+        "two_sided_p": 0.4070396423339846
+      }
+    },
+    "raw_pca4_quantum_s42_minus_raw_pca4_logistic_s42": {
+      "auroc_delong": {
+        "auroc_first": 0.6427732079905992,
+        "auroc_second": 0.5957696827262045,
+        "difference": 0.047003525264394774,
+        "one_sided_p": 0.18486620106379054,
+        "standard_error": 0.05240228488207142,
+        "two_sided_p": 0.3697324021275811,
+        "z": 0.8969747286816544
+      },
+      "balanced_accuracy": {
+        "difference": 0.09753231492361925,
+        "difference_95_stratified_bootstrap": [
+          -0.007931844888366624,
+          0.20564042303172736
+        ],
+        "discordant_autism": 10,
+        "discordant_control": 10,
+        "first_only_correct": 14,
+        "one_sided_mid_p": 0.03917694091796873,
+        "one_sided_p": 0.04604339599609372,
+        "second_only_correct": 6,
+        "two_sided_p": 0.09208679199218747
+      }
+    },
+    "raw_pca4_quantum_s42_minus_raw_pca4_product_s42": {
+      "auroc_delong": {
+        "auroc_first": 0.6427732079905992,
+        "auroc_second": 0.6304347826086956,
+        "difference": 0.012338425381903662,
+        "one_sided_p": 0.33156617876268113,
+        "standard_error": 0.028325609841654945,
+        "two_sided_p": 0.6631323575253623,
+        "z": 0.43559257685457053
+      },
+      "balanced_accuracy": {
+        "difference": 0.01615746180963562,
+        "difference_95_stratified_bootstrap": [
+          -0.0434782608695653,
+          0.08108108108108114
+        ],
+        "discordant_autism": 4,
+        "discordant_control": 3,
+        "first_only_correct": 4,
+        "one_sided_mid_p": 0.2812500000000001,
+        "one_sided_p": 0.3281250000000001,
+        "second_only_correct": 3,
+        "two_sided_p": 0.6562500000000001
+      }
+    },
+    "raw_pca4_quantum_s42_minus_raw_pca4_rbf_s42": {
+      "auroc_delong": {
+        "auroc_first": 0.6427732079905992,
+        "auroc_second": 0.6028202115158636,
+        "difference": 0.0399529964747356,
+        "one_sided_p": 0.22164281218366105,
+        "standard_error": 0.052113278138122304,
+        "two_sided_p": 0.4432856243673221,
+        "z": 0.7666567504896392
+      },
+      "balanced_accuracy": {
+        "difference": 0.10840188014101049,
+        "difference_95_stratified_bootstrap": [
+          0.0002864277320798788,
+          0.2168037602820212
+        ],
+        "discordant_autism": 10,
+        "discordant_control": 11,
+        "first_only_correct": 15,
+        "one_sided_mid_p": 0.02752685546874999,
+        "one_sided_p": 0.032247543334960924,
+        "second_only_correct": 6,
+        "two_sided_p": 0.06449508666992188
+      }
+    },
+    "residual_pca4_quantum_s42_minus_residual_pca4_logistic_s42": {
+      "auroc_delong": {
+        "auroc_first": 0.6739130434782609,
+        "auroc_second": 0.6633372502937721,
+        "difference": 0.010575793184488758,
+        "one_sided_p": 0.3804257518891637,
+        "standard_error": 0.034747324922650244,
+        "two_sided_p": 0.7608515037783274,
+        "z": 0.3043628022597753
+      },
+      "balanced_accuracy": {
+        "difference": 0.032608695652173836,
+        "difference_95_stratified_bootstrap": [
+          -0.03525264394829608,
+          0.10047003525264397
+        ],
+        "discordant_autism": 2,
+        "discordant_control": 7,
+        "first_only_correct": 6,
+        "one_sided_mid_p": 0.19921875000000003,
+        "one_sided_p": 0.24023437500000006,
+        "second_only_correct": 3,
+        "two_sided_p": 0.48046875
+      }
+    }
+  },
+  "predictions_sha256": "f07c237855a5ed48c1ea0319ebaf426c6417bae73b1fab8ed753d83c9f441769",
+  "primary_within_site_permutation": {
+    "balanced_accuracy": 0.6069330199764982,
+    "one_sided_p": 0.0403959604039596,
+    "permutations": 10000
+  },
+  "protocol_canonical_sha256": "c9111aff2c158fbd37bbf2e10c17c8ff3aae4681a21a5ad9e5b1e02281042a78",
+  "protocol_version": "abide-confirmation-v1",
+  "purpose": "confirmation_score",
+  "run_finished_utc": "2026-11-27T11:55:18.176073+00:00",
+  "run_started_utc": "2026-11-27T11:54:46.064678+00:00",
+  "shot_noise_sensitivity": {
+    "raw_pca4_quantum_s42": {
+      "by_shots": {
+        "100": {
+          "auroc_mean": 0.5383078730904818,
+          "balanced_accuracy_mean": 0.5264159811985899,
+          "balanced_accuracy_range": [
+            0.37132784958871917,
+            0.63689776733255
+          ],
+          "balanced_accuracy_sd": 0.05612706209937721,
+          "mean_fraction_predictions_changed": 0.42216867469879527
+        },
+        "1000": {
+          "auroc_mean": 0.5812220916568742,
+          "balanced_accuracy_mean": 0.5543772032902468,
+          "balanced_accuracy_range": [
+            0.4579905992949471,
+            0.7341363102232668
+          ],
+          "balanced_accuracy_sd": 0.05139960443359675,
+          "mean_fraction_predictions_changed": 0.3014457831325301
+        },
+        "10000": {
+          "auroc_mean": 0.6343595769682726,
+          "balanced_accuracy_mean": 0.6041950646298472,
+          "balanced_accuracy_range": [
+            0.517626321974148,
+            0.6800822561692127
+          ],
+          "balanced_accuracy_sd": 0.038115059082501346,
+          "mean_fraction_predictions_changed": 0.13132530120481928
+        }
+      },
+      "repetitions": 50,
+      "shots": [
+        100,
+        1000,
+        10000
+      ]
+    }
+  },
+  "source_sha256": {
+    "__init__.py": "0fec92d3b6f0c51c7b4594d3644226aa0afc8489cf640bc61951ae6e74bea568",
+    "baselines.py": "e0431851e6be93934bab8a6d2001c56a89b76fd125998e6204e3f532bcbb19f2",
+    "confirmation.py": "158286ac732c381baf6d316f63dd7f71f59b2c15188058999c12ea91fd61693f",
+    "confirmation_stats.py": "2159cbfa398dee3a0b41a4063b93858f92e2dbffebe4228df6686165d85dae42",
+    "covariation.py": "69f9c228ee4ed21abf191e2ec3681f63b7aaac46fc9cd91d3218db2f08e5390b",
+    "data/__init__.py": "5ac8cb992062e110f0e6b5fcce8cfd7b072303c635ff7dae44a78ca3ef21d6c3",
+    "data/abide.py": "b6b0ddd7ac558144bcf23b084f967fca6c65ec66aabf1036a245c076b60d2eff",
+    "data/cohort.py": "d6d54f33ec7e0b244044ec5333101f3692ba0e2c2a56a826bf0e9a5aa8b37957",
+    "data/connectivity.py": "fa642a179b86b07fde15be60b192e281cfc79e61f790600981ed47729933991e",
+    "data/dataset.py": "9a71a9e31d017181e26ed42642a22b3052b320d60631bb49ee2fcf2ff4c0cdc3",
+    "data/smoke.py": "1ab11f8cd04a5cd98e556e1c440b37e1c478581a06fe71efc56b06fd248f858f",
+    "data/splits.py": "d36ae5d4adf916b553b434108f02c2aa0ac0c5951e640b71a309a95ecccb66c1",
+    "evaluation.py": "9629daea9bf1f0453b08f49bdc57142d18ca379d073de1061dea0d436445b3be",
+    "experiments.py": "0c36b19d70d31e61c1b5832b84936eea482b86d979cde713c603be0da4b1339a",
+    "graph_encoder.py": "a7e9ca4131102360730f76f106b4de3c1e45915620947cde2c2b90ca92a32f91",
+    "graph_experiment.py": "c9c868a3c617ad4f1d5d96df407c2beb43c3b3b2cc8804baa1072f5ebf65fbcf",
+    "permutation.py": "fb64d163c52529974b3d235a55ce07c8d47ce982a7c9ede915de9c6a778acf0a",
+    "provenance.py": "2e2e5a1a38599210eeeceec1c8384d2700906712cd53793acb38b1515da658fc",
+    "quantum_kernels.py": "ac8863b8a7a09ddc17735978b692d4cf60ddca9d54dbfc80866f6cf32565ec02",
+    "readouts.py": "f379dc146ba44c1e312e4d6b72b493040930de0bb9427f95ce22d8ebc1e34821",
+    "representations.py": "97d8058e7845c6440d7da767a8cccb74c4b229b38ba7d77b3682a4e70f828173",
+    "variational.py": "c44bc27fcf7cf13c06b2534933e733320e9422b69c03d8ab5596196eddcbed4c",
+    "variational_experiment.py": "61804fc302079ea5b111cc87827c73b4695fc858c027315c586371183010f85d"
+  },
+  "source_snapshot_sha256": "e488d35d786848de0a5b3dd784da196a3d4b6958056a41d0a76ce3098016e050",
+  "subjects": 83,
+  "summaries": {
+    "covariates_logistic": {
+      "above_chance_exact": {
+        "balanced_accuracy": 0.5660987074030552,
+        "one_sided_p": 0.15927505319836902,
+        "predicted_positive": 50,
+        "true_positives": 25
+      },
+      "auroc": 0.581081081081081,
+      "auroc_95_stratified_bootstrap": [
+        0.4571092831962397,
+        0.7032902467685076
+      ],
+      "balanced_accuracy": 0.5660987074030552,
+      "balanced_accuracy_95_site_cluster_bootstrap": [
+        0.5,
+        0.635422722868217
+      ],
+      "balanced_accuracy_95_stratified_bootstrap": [
+        0.46298472385428907,
+        0.6692126909518215
+      ],
+      "calibration": {
+        "brier": 0.26426744679496933,
+        "calibration_in_the_large": -0.46990832250001197,
+        "calibration_slope": 0.19145953337161753,
+        "mean_predicted": 0.5503358797229277,
+        "observed_prevalence": 0.4457831325301205
+      },
+      "per_site": {
+        "CALTECH": {
+          "accuracy": 0.5,
+          "autism": 0,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 2,
+          "control_correct": 1,
+          "n": 2
+        },
+        "KKI": {
+          "accuracy": 0.5,
+          "autism": 8,
+          "autism_correct": 7,
+          "balanced_accuracy": 0.6125,
+          "control": 20,
+          "control_correct": 7,
+          "n": 28
+        },
+        "MAX_MUN": {
+          "accuracy": 0.6666666666666666,
+          "autism": 2,
+          "autism_correct": 2,
+          "balanced_accuracy": 0.5,
+          "control": 1,
+          "control_correct": 0,
+          "n": 3
+        },
+        "OLIN": {
+          "accuracy": 0.6470588235294118,
+          "autism": 11,
+          "autism_correct": 7,
+          "balanced_accuracy": 0.6515151515151515,
+          "control": 6,
+          "control_correct": 4,
+          "n": 17
+        },
+        "PITT": {
+          "accuracy": 0.45454545454545453,
+          "autism": 7,
+          "autism_correct": 5,
+          "balanced_accuracy": 0.35714285714285715,
+          "control": 4,
+          "control_correct": 0,
+          "n": 11
+        },
+        "SBL": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        },
+        "SDSU": {
+          "accuracy": 0.55,
+          "autism": 7,
+          "autism_correct": 2,
+          "balanced_accuracy": 0.489010989010989,
+          "control": 13,
+          "control_correct": 9,
+          "n": 20
+        },
+        "STANFORD": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        }
+      },
+      "role": "control",
+      "sensitivity": 0.6756756756756757,
+      "specificity": 0.45652173913043476
+    },
+    "full_edge_logistic": {
+      "above_chance_exact": {
+        "balanced_accuracy": 0.6069330199764982,
+        "one_sided_p": 0.042383646504076465,
+        "predicted_positive": 44,
+        "true_positives": 24
+      },
+      "auroc": 0.6938895417156287,
+      "auroc_95_stratified_bootstrap": [
+        0.5763807285546416,
+        0.8049353701527615
+      ],
+      "balanced_accuracy": 0.6069330199764982,
+      "balanced_accuracy_95_site_cluster_bootstrap": [
+        0.551198648435177,
+        0.7341269841269842
+      ],
+      "balanced_accuracy_95_stratified_bootstrap": [
+        0.5038190364277321,
+        0.7126909518213866
+      ],
+      "calibration": {
+        "brier": 0.23533038301214182,
+        "calibration_in_the_large": -0.39188125867310125,
+        "calibration_slope": 0.48591732396529125,
+        "mean_predicted": 0.5117427647735463,
+        "observed_prevalence": 0.4457831325301205
+      },
+      "per_site": {
+        "CALTECH": {
+          "accuracy": 1.0,
+          "autism": 0,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 2,
+          "control_correct": 2,
+          "n": 2
+        },
+        "KKI": {
+          "accuracy": 0.5,
+          "autism": 8,
+          "autism_correct": 7,
+          "balanced_accuracy": 0.6125,
+          "control": 20,
+          "control_correct": 7,
+          "n": 28
+        },
+        "MAX_MUN": {
+          "accuracy": 0.6666666666666666,
+          "autism": 2,
+          "autism_correct": 2,
+          "balanced_accuracy": 0.5,
+          "control": 1,
+          "control_correct": 0,
+          "n": 3
+        },
+        "OLIN": {
+          "accuracy": 0.5294117647058824,
+          "autism": 11,
+          "autism_correct": 6,
+          "balanced_accuracy": 0.5227272727272727,
+          "control": 6,
+          "control_correct": 3,
+          "n": 17
+        },
+        "PITT": {
+          "accuracy": 0.7272727272727273,
+          "autism": 7,
+          "autism_correct": 4,
+          "balanced_accuracy": 0.7857142857142857,
+          "control": 4,
+          "control_correct": 4,
+          "n": 11
+        },
+        "SBL": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        },
+        "SDSU": {
+          "accuracy": 0.65,
+          "autism": 7,
+          "autism_correct": 3,
+          "balanced_accuracy": 0.5989010989010989,
+          "control": 13,
+          "control_correct": 10,
+          "n": 20
+        },
+        "STANFORD": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        }
+      },
+      "role": "primary",
+      "sensitivity": 0.6486486486486487,
+      "specificity": 0.5652173913043478
+    },
+    "raw_pca4_forest_s42": {
+      "above_chance_exact": {
+        "balanced_accuracy": 0.6098707403055229,
+        "one_sided_p": 0.03737542796965121,
+        "predicted_positive": 37,
+        "true_positives": 21
+      },
+      "auroc": 0.6160399529964747,
+      "auroc_95_stratified_bootstrap": [
+        0.49618096357226793,
+        0.7341363102232668
+      ],
+      "balanced_accuracy": 0.6098707403055229,
+      "balanced_accuracy_95_site_cluster_bootstrap": [
+        0.5286973981665838,
+        0.7602564102564102
+      ],
+      "balanced_accuracy_95_stratified_bootstrap": [
+        0.5067567567567568,
+        0.712984723854289
+      ],
+      "calibration": {
+        "brier": 0.2477770120481928,
+        "calibration_in_the_large": -0.12218211174547279,
+        "calibration_slope": 0.4007795030465253,
+        "mean_predicted": 0.4719759036144579,
+        "observed_prevalence": 0.4457831325301205
+      },
+      "per_site": {
+        "CALTECH": {
+          "accuracy": 1.0,
+          "autism": 0,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 2,
+          "control_correct": 2,
+          "n": 2
+        },
+        "KKI": {
+          "accuracy": 0.5,
+          "autism": 8,
+          "autism_correct": 6,
+          "balanced_accuracy": 0.575,
+          "control": 20,
+          "control_correct": 8,
+          "n": 28
+        },
+        "MAX_MUN": {
+          "accuracy": 1.0,
+          "autism": 2,
+          "autism_correct": 2,
+          "balanced_accuracy": 1.0,
+          "control": 1,
+          "control_correct": 1,
+          "n": 3
+        },
+        "OLIN": {
+          "accuracy": 0.7058823529411765,
+          "autism": 11,
+          "autism_correct": 8,
+          "balanced_accuracy": 0.696969696969697,
+          "control": 6,
+          "control_correct": 4,
+          "n": 17
+        },
+        "PITT": {
+          "accuracy": 0.45454545454545453,
+          "autism": 7,
+          "autism_correct": 1,
+          "balanced_accuracy": 0.5714285714285714,
+          "control": 4,
+          "control_correct": 4,
+          "n": 11
+        },
+        "SBL": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        },
+        "SDSU": {
+          "accuracy": 0.65,
+          "autism": 7,
+          "autism_correct": 2,
+          "balanced_accuracy": 0.5659340659340659,
+          "control": 13,
+          "control_correct": 11,
+          "n": 20
+        },
+        "STANFORD": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        }
+      },
+      "role": "secondary",
+      "sensitivity": 0.5675675675675675,
+      "specificity": 0.6521739130434783
+    },
+    "raw_pca4_laplacian_s42": {
+      "above_chance_exact": {
+        "balanced_accuracy": 0.5446533490011751,
+        "one_sided_p": 0.2783595792363906,
+        "predicted_positive": 43,
+        "true_positives": 21
+      },
+      "auroc": 0.5828437132784959,
+      "auroc_95_stratified_bootstrap": [
+        0.4582696827262046,
+        0.7050528789659224
+      ],
+      "balanced_accuracy": 0.5446533490011751,
+      "balanced_accuracy_95_site_cluster_bootstrap": [
+        0.45243757259001155,
+        0.6949760765550239
+      ],
+      "balanced_accuracy_95_stratified_bootstrap": [
+        0.4388880728554643,
+        0.6530552291421856
+      ],
+      "calibration": null,
+      "per_site": {
+        "CALTECH": {
+          "accuracy": 1.0,
+          "autism": 0,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 2,
+          "control_correct": 2,
+          "n": 2
+        },
+        "KKI": {
+          "accuracy": 0.35714285714285715,
+          "autism": 8,
+          "autism_correct": 8,
+          "balanced_accuracy": 0.55,
+          "control": 20,
+          "control_correct": 2,
+          "n": 28
+        },
+        "MAX_MUN": {
+          "accuracy": 0.3333333333333333,
+          "autism": 2,
+          "autism_correct": 1,
+          "balanced_accuracy": 0.25,
+          "control": 1,
+          "control_correct": 0,
+          "n": 3
+        },
+        "OLIN": {
+          "accuracy": 0.5294117647058824,
+          "autism": 11,
+          "autism_correct": 4,
+          "balanced_accuracy": 0.5984848484848485,
+          "control": 6,
+          "control_correct": 5,
+          "n": 17
+        },
+        "PITT": {
+          "accuracy": 0.6363636363636364,
+          "autism": 7,
+          "autism_correct": 3,
+          "balanced_accuracy": 0.7142857142857143,
+          "control": 4,
+          "control_correct": 4,
+          "n": 11
+        },
+        "SBL": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        },
+        "SDSU": {
+          "accuracy": 0.75,
+          "autism": 7,
+          "autism_correct": 4,
+          "balanced_accuracy": 0.7087912087912087,
+          "control": 13,
+          "control_correct": 11,
+          "n": 20
+        },
+        "STANFORD": {
+          "accuracy": 0.0,
+          "autism": 1,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        }
+      },
+      "role": "secondary",
+      "sensitivity": 0.5675675675675675,
+      "specificity": 0.5217391304347826
+    },
+    "raw_pca4_logistic_s137": {
+      "above_chance_exact": {
+        "balanced_accuracy": 0.5581668625146886,
+        "one_sided_p": 0.202202706652061,
+        "predicted_positive": 44,
+        "true_positives": 22
+      },
+      "auroc": 0.5957696827262045,
+      "auroc_95_stratified_bootstrap": [
+        0.4700205640423033,
+        0.7162162162162162
+      ],
+      "balanced_accuracy": 0.5581668625146886,
+      "balanced_accuracy_95_site_cluster_bootstrap": [
+        0.4726013559207412,
+        0.6946259547089065
+      ],
+      "balanced_accuracy_95_stratified_bootstrap": [
+        0.45270270270270274,
+        0.663924794359577
+      ],
+      "calibration": {
+        "brier": 0.24678963158746953,
+        "calibration_in_the_large": -0.21680209283808083,
+        "calibration_slope": 5.758247328795902,
+        "mean_predicted": 0.4997005421853466,
+        "observed_prevalence": 0.4457831325301205
+      },
+      "per_site": {
+        "CALTECH": {
+          "accuracy": 1.0,
+          "autism": 0,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 2,
+          "control_correct": 2,
+          "n": 2
+        },
+        "KKI": {
+          "accuracy": 0.39285714285714285,
+          "autism": 8,
+          "autism_correct": 8,
+          "balanced_accuracy": 0.575,
+          "control": 20,
+          "control_correct": 3,
+          "n": 28
+        },
+        "MAX_MUN": {
+          "accuracy": 0.3333333333333333,
+          "autism": 2,
+          "autism_correct": 1,
+          "balanced_accuracy": 0.25,
+          "control": 1,
+          "control_correct": 0,
+          "n": 3
+        },
+        "OLIN": {
+          "accuracy": 0.5294117647058824,
+          "autism": 11,
+          "autism_correct": 5,
+          "balanced_accuracy": 0.5606060606060606,
+          "control": 6,
+          "control_correct": 4,
+          "n": 17
+        },
+        "PITT": {
+          "accuracy": 0.6363636363636364,
+          "autism": 7,
+          "autism_correct": 3,
+          "balanced_accuracy": 0.7142857142857143,
+          "control": 4,
+          "control_correct": 4,
+          "n": 11
+        },
+        "SBL": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        },
+        "SDSU": {
+          "accuracy": 0.75,
+          "autism": 7,
+          "autism_correct": 4,
+          "balanced_accuracy": 0.7087912087912087,
+          "control": 13,
+          "control_correct": 11,
+          "n": 20
+        },
+        "STANFORD": {
+          "accuracy": 0.0,
+          "autism": 1,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        }
+      },
+      "role": "sensitivity",
+      "sensitivity": 0.5945945945945946,
+      "specificity": 0.5217391304347826
+    },
+    "raw_pca4_logistic_s2026": {
+      "above_chance_exact": {
+        "balanced_accuracy": 0.5581668625146886,
+        "one_sided_p": 0.202202706652061,
+        "predicted_positive": 44,
+        "true_positives": 22
+      },
+      "auroc": 0.5951821386603995,
+      "auroc_95_stratified_bootstrap": [
+        0.4694477085781434,
+        0.7156286721504113
+      ],
+      "balanced_accuracy": 0.5581668625146886,
+      "balanced_accuracy_95_site_cluster_bootstrap": [
+        0.4726013559207412,
+        0.6946259547089065
+      ],
+      "balanced_accuracy_95_stratified_bootstrap": [
+        0.45270270270270274,
+        0.663924794359577
+      ],
+      "calibration": {
+        "brier": 0.2467900648497344,
+        "calibration_in_the_large": -0.2167928150056791,
+        "calibration_slope": 5.7670018868787345,
+        "mean_predicted": 0.49969835065629825,
+        "observed_prevalence": 0.4457831325301205
+      },
+      "per_site": {
+        "CALTECH": {
+          "accuracy": 1.0,
+          "autism": 0,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 2,
+          "control_correct": 2,
+          "n": 2
+        },
+        "KKI": {
+          "accuracy": 0.39285714285714285,
+          "autism": 8,
+          "autism_correct": 8,
+          "balanced_accuracy": 0.575,
+          "control": 20,
+          "control_correct": 3,
+          "n": 28
+        },
+        "MAX_MUN": {
+          "accuracy": 0.3333333333333333,
+          "autism": 2,
+          "autism_correct": 1,
+          "balanced_accuracy": 0.25,
+          "control": 1,
+          "control_correct": 0,
+          "n": 3
+        },
+        "OLIN": {
+          "accuracy": 0.5294117647058824,
+          "autism": 11,
+          "autism_correct": 5,
+          "balanced_accuracy": 0.5606060606060606,
+          "control": 6,
+          "control_correct": 4,
+          "n": 17
+        },
+        "PITT": {
+          "accuracy": 0.6363636363636364,
+          "autism": 7,
+          "autism_correct": 3,
+          "balanced_accuracy": 0.7142857142857143,
+          "control": 4,
+          "control_correct": 4,
+          "n": 11
+        },
+        "SBL": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        },
+        "SDSU": {
+          "accuracy": 0.75,
+          "autism": 7,
+          "autism_correct": 4,
+          "balanced_accuracy": 0.7087912087912087,
+          "control": 13,
+          "control_correct": 11,
+          "n": 20
+        },
+        "STANFORD": {
+          "accuracy": 0.0,
+          "autism": 1,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        }
+      },
+      "role": "sensitivity",
+      "sensitivity": 0.5945945945945946,
+      "specificity": 0.5217391304347826
+    },
+    "raw_pca4_logistic_s42": {
+      "above_chance_exact": {
+        "balanced_accuracy": 0.5581668625146886,
+        "one_sided_p": 0.202202706652061,
+        "predicted_positive": 44,
+        "true_positives": 22
+      },
+      "auroc": 0.5957696827262045,
+      "auroc_95_stratified_bootstrap": [
+        0.4700205640423033,
+        0.7162162162162162
+      ],
+      "balanced_accuracy": 0.5581668625146886,
+      "balanced_accuracy_95_site_cluster_bootstrap": [
+        0.4726013559207412,
+        0.6946259547089065
+      ],
+      "balanced_accuracy_95_stratified_bootstrap": [
+        0.45270270270270274,
+        0.663924794359577
+      ],
+      "calibration": {
+        "brier": 0.24679008442721637,
+        "calibration_in_the_large": -0.21680023335274537,
+        "calibration_slope": 5.759576942792449,
+        "mean_predicted": 0.499700105437244,
+        "observed_prevalence": 0.4457831325301205
+      },
+      "per_site": {
+        "CALTECH": {
+          "accuracy": 1.0,
+          "autism": 0,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 2,
+          "control_correct": 2,
+          "n": 2
+        },
+        "KKI": {
+          "accuracy": 0.39285714285714285,
+          "autism": 8,
+          "autism_correct": 8,
+          "balanced_accuracy": 0.575,
+          "control": 20,
+          "control_correct": 3,
+          "n": 28
+        },
+        "MAX_MUN": {
+          "accuracy": 0.3333333333333333,
+          "autism": 2,
+          "autism_correct": 1,
+          "balanced_accuracy": 0.25,
+          "control": 1,
+          "control_correct": 0,
+          "n": 3
+        },
+        "OLIN": {
+          "accuracy": 0.5294117647058824,
+          "autism": 11,
+          "autism_correct": 5,
+          "balanced_accuracy": 0.5606060606060606,
+          "control": 6,
+          "control_correct": 4,
+          "n": 17
+        },
+        "PITT": {
+          "accuracy": 0.6363636363636364,
+          "autism": 7,
+          "autism_correct": 3,
+          "balanced_accuracy": 0.7142857142857143,
+          "control": 4,
+          "control_correct": 4,
+          "n": 11
+        },
+        "SBL": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        },
+        "SDSU": {
+          "accuracy": 0.75,
+          "autism": 7,
+          "autism_correct": 4,
+          "balanced_accuracy": 0.7087912087912087,
+          "control": 13,
+          "control_correct": 11,
+          "n": 20
+        },
+        "STANFORD": {
+          "accuracy": 0.0,
+          "autism": 1,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        }
+      },
+      "role": "key_secondary",
+      "sensitivity": 0.5945945945945946,
+      "specificity": 0.5217391304347826
+    },
+    "raw_pca4_product_s42": {
+      "above_chance_exact": {
+        "balanced_accuracy": 0.6395417156286722,
+        "one_sided_p": 0.010251119114660433,
+        "predicted_positive": 41,
+        "true_positives": 24
+      },
+      "auroc": 0.6304347826086957,
+      "auroc_95_stratified_bootstrap": [
+        0.5099882491186839,
+        0.7491186839012925
+      ],
+      "balanced_accuracy": 0.6395417156286722,
+      "balanced_accuracy_95_site_cluster_bootstrap": [
+        0.5383064516129032,
+        0.7866481854838708
+      ],
+      "balanced_accuracy_95_stratified_bootstrap": [
+        0.5367215041128085,
+        0.7423619271445359
+      ],
+      "calibration": null,
+      "per_site": {
+        "CALTECH": {
+          "accuracy": 0.5,
+          "autism": 0,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 2,
+          "control_correct": 1,
+          "n": 2
+        },
+        "KKI": {
+          "accuracy": 0.5,
+          "autism": 8,
+          "autism_correct": 7,
+          "balanced_accuracy": 0.6125,
+          "control": 20,
+          "control_correct": 7,
+          "n": 28
+        },
+        "MAX_MUN": {
+          "accuracy": 1.0,
+          "autism": 2,
+          "autism_correct": 2,
+          "balanced_accuracy": 1.0,
+          "control": 1,
+          "control_correct": 1,
+          "n": 3
+        },
+        "OLIN": {
+          "accuracy": 0.5882352941176471,
+          "autism": 11,
+          "autism_correct": 6,
+          "balanced_accuracy": 0.606060606060606,
+          "control": 6,
+          "control_correct": 4,
+          "n": 17
+        },
+        "PITT": {
+          "accuracy": 0.7272727272727273,
+          "autism": 7,
+          "autism_correct": 4,
+          "balanced_accuracy": 0.7857142857142857,
+          "control": 4,
+          "control_correct": 4,
+          "n": 11
+        },
+        "SBL": {
+          "accuracy": 0.0,
+          "autism": 1,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        },
+        "SDSU": {
+          "accuracy": 0.85,
+          "autism": 7,
+          "autism_correct": 5,
+          "balanced_accuracy": 0.8186813186813187,
+          "control": 13,
+          "control_correct": 12,
+          "n": 20
+        },
+        "STANFORD": {
+          "accuracy": 0.0,
+          "autism": 1,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        }
+      },
+      "role": "secondary",
+      "sensitivity": 0.6486486486486487,
+      "specificity": 0.6304347826086957
+    },
+    "raw_pca4_quantum_s137": {
+      "above_chance_exact": {
+        "balanced_accuracy": 0.6556991774383079,
+        "one_sided_p": 0.00435030247636762,
+        "predicted_positive": 44,
+        "true_positives": 26
+      },
+      "auroc": 0.6421856639247944,
+      "auroc_95_stratified_bootstrap": [
+        0.5235017626321974,
+        0.7591069330199764
+      ],
+      "balanced_accuracy": 0.6556991774383079,
+      "balanced_accuracy_95_site_cluster_bootstrap": [
+        0.5837542087542088,
+        0.7957823995472549
+      ],
+      "balanced_accuracy_95_stratified_bootstrap": [
+        0.5552291421856639,
+        0.7558754406580493
+      ],
+      "calibration": null,
+      "per_site": {
+        "CALTECH": {
+          "accuracy": 0.5,
+          "autism": 0,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 2,
+          "control_correct": 1,
+          "n": 2
+        },
+        "KKI": {
+          "accuracy": 0.5357142857142857,
+          "autism": 8,
+          "autism_correct": 8,
+          "balanced_accuracy": 0.675,
+          "control": 20,
+          "control_correct": 7,
+          "n": 28
+        },
+        "MAX_MUN": {
+          "accuracy": 1.0,
+          "autism": 2,
+          "autism_correct": 2,
+          "balanced_accuracy": 1.0,
+          "control": 1,
+          "control_correct": 1,
+          "n": 3
+        },
+        "OLIN": {
+          "accuracy": 0.6470588235294118,
+          "autism": 11,
+          "autism_correct": 6,
+          "balanced_accuracy": 0.6893939393939394,
+          "control": 6,
+          "control_correct": 5,
+          "n": 17
+        },
+        "PITT": {
+          "accuracy": 0.5454545454545454,
+          "autism": 7,
+          "autism_correct": 3,
+          "balanced_accuracy": 0.5892857142857143,
+          "control": 4,
+          "control_correct": 3,
+          "n": 11
+        },
+        "SBL": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        },
+        "SDSU": {
+          "accuracy": 0.8,
+          "autism": 7,
+          "autism_correct": 5,
+          "balanced_accuracy": 0.7802197802197802,
+          "control": 13,
+          "control_correct": 11,
+          "n": 20
+        },
+        "STANFORD": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        }
+      },
+      "role": "sensitivity",
+      "sensitivity": 0.7027027027027027,
+      "specificity": 0.6086956521739131
+    },
+    "raw_pca4_quantum_s2026": {
+      "above_chance_exact": {
+        "balanced_accuracy": 0.6556991774383079,
+        "one_sided_p": 0.00435030247636762,
+        "predicted_positive": 44,
+        "true_positives": 26
+      },
+      "auroc": 0.6427732079905993,
+      "auroc_95_stratified_bootstrap": [
+        0.5240893066980024,
+        0.7602820211515864
+      ],
+      "balanced_accuracy": 0.6556991774383079,
+      "balanced_accuracy_95_site_cluster_bootstrap": [
+        0.5837542087542088,
+        0.7957823995472549
+      ],
+      "balanced_accuracy_95_stratified_bootstrap": [
+        0.5552291421856639,
+        0.7558754406580493
+      ],
+      "calibration": null,
+      "per_site": {
+        "CALTECH": {
+          "accuracy": 0.5,
+          "autism": 0,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 2,
+          "control_correct": 1,
+          "n": 2
+        },
+        "KKI": {
+          "accuracy": 0.5357142857142857,
+          "autism": 8,
+          "autism_correct": 8,
+          "balanced_accuracy": 0.675,
+          "control": 20,
+          "control_correct": 7,
+          "n": 28
+        },
+        "MAX_MUN": {
+          "accuracy": 1.0,
+          "autism": 2,
+          "autism_correct": 2,
+          "balanced_accuracy": 1.0,
+          "control": 1,
+          "control_correct": 1,
+          "n": 3
+        },
+        "OLIN": {
+          "accuracy": 0.6470588235294118,
+          "autism": 11,
+          "autism_correct": 6,
+          "balanced_accuracy": 0.6893939393939394,
+          "control": 6,
+          "control_correct": 5,
+          "n": 17
+        },
+        "PITT": {
+          "accuracy": 0.5454545454545454,
+          "autism": 7,
+          "autism_correct": 3,
+          "balanced_accuracy": 0.5892857142857143,
+          "control": 4,
+          "control_correct": 3,
+          "n": 11
+        },
+        "SBL": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        },
+        "SDSU": {
+          "accuracy": 0.8,
+          "autism": 7,
+          "autism_correct": 5,
+          "balanced_accuracy": 0.7802197802197802,
+          "control": 13,
+          "control_correct": 11,
+          "n": 20
+        },
+        "STANFORD": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        }
+      },
+      "role": "sensitivity",
+      "sensitivity": 0.7027027027027027,
+      "specificity": 0.6086956521739131
+    },
+    "raw_pca4_quantum_s42": {
+      "above_chance_exact": {
+        "balanced_accuracy": 0.6556991774383079,
+        "one_sided_p": 0.00435030247636762,
+        "predicted_positive": 44,
+        "true_positives": 26
+      },
+      "auroc": 0.6427732079905993,
+      "auroc_95_stratified_bootstrap": [
+        0.5240893066980024,
+        0.7597091656874263
+      ],
+      "balanced_accuracy": 0.6556991774383079,
+      "balanced_accuracy_95_site_cluster_bootstrap": [
+        0.5837542087542088,
+        0.7957823995472549
+      ],
+      "balanced_accuracy_95_stratified_bootstrap": [
+        0.5552291421856639,
+        0.7558754406580493
+      ],
+      "calibration": null,
+      "per_site": {
+        "CALTECH": {
+          "accuracy": 0.5,
+          "autism": 0,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 2,
+          "control_correct": 1,
+          "n": 2
+        },
+        "KKI": {
+          "accuracy": 0.5357142857142857,
+          "autism": 8,
+          "autism_correct": 8,
+          "balanced_accuracy": 0.675,
+          "control": 20,
+          "control_correct": 7,
+          "n": 28
+        },
+        "MAX_MUN": {
+          "accuracy": 1.0,
+          "autism": 2,
+          "autism_correct": 2,
+          "balanced_accuracy": 1.0,
+          "control": 1,
+          "control_correct": 1,
+          "n": 3
+        },
+        "OLIN": {
+          "accuracy": 0.6470588235294118,
+          "autism": 11,
+          "autism_correct": 6,
+          "balanced_accuracy": 0.6893939393939394,
+          "control": 6,
+          "control_correct": 5,
+          "n": 17
+        },
+        "PITT": {
+          "accuracy": 0.5454545454545454,
+          "autism": 7,
+          "autism_correct": 3,
+          "balanced_accuracy": 0.5892857142857143,
+          "control": 4,
+          "control_correct": 3,
+          "n": 11
+        },
+        "SBL": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        },
+        "SDSU": {
+          "accuracy": 0.8,
+          "autism": 7,
+          "autism_correct": 5,
+          "balanced_accuracy": 0.7802197802197802,
+          "control": 13,
+          "control_correct": 11,
+          "n": 20
+        },
+        "STANFORD": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        }
+      },
+      "role": "key_secondary",
+      "sensitivity": 0.7027027027027027,
+      "specificity": 0.6086956521739131
+    },
+    "raw_pca4_rbf_s137": {
+      "above_chance_exact": {
+        "balanced_accuracy": 0.5472972972972974,
+        "one_sided_p": 0.2619735408765514,
+        "predicted_positive": 45,
+        "true_positives": 22
+      },
+      "auroc": 0.6028202115158637,
+      "auroc_95_stratified_bootstrap": [
+        0.47767332549941244,
+        0.7215041128084606
+      ],
+      "balanced_accuracy": 0.5472972972972974,
+      "balanced_accuracy_95_site_cluster_bootstrap": [
+        0.4541592261904762,
+        0.6946259547089065
+      ],
+      "balanced_accuracy_95_stratified_bootstrap": [
+        0.4415393654524089,
+        0.6556991774383079
+      ],
+      "calibration": null,
+      "per_site": {
+        "CALTECH": {
+          "accuracy": 1.0,
+          "autism": 0,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 2,
+          "control_correct": 2,
+          "n": 2
+        },
+        "KKI": {
+          "accuracy": 0.35714285714285715,
+          "autism": 8,
+          "autism_correct": 8,
+          "balanced_accuracy": 0.55,
+          "control": 20,
+          "control_correct": 2,
+          "n": 28
+        },
+        "MAX_MUN": {
+          "accuracy": 0.3333333333333333,
+          "autism": 2,
+          "autism_correct": 1,
+          "balanced_accuracy": 0.25,
+          "control": 1,
+          "control_correct": 0,
+          "n": 3
+        },
+        "OLIN": {
+          "accuracy": 0.5294117647058824,
+          "autism": 11,
+          "autism_correct": 5,
+          "balanced_accuracy": 0.5606060606060606,
+          "control": 6,
+          "control_correct": 4,
+          "n": 17
+        },
+        "PITT": {
+          "accuracy": 0.6363636363636364,
+          "autism": 7,
+          "autism_correct": 3,
+          "balanced_accuracy": 0.7142857142857143,
+          "control": 4,
+          "control_correct": 4,
+          "n": 11
+        },
+        "SBL": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        },
+        "SDSU": {
+          "accuracy": 0.75,
+          "autism": 7,
+          "autism_correct": 4,
+          "balanced_accuracy": 0.7087912087912087,
+          "control": 13,
+          "control_correct": 11,
+          "n": 20
+        },
+        "STANFORD": {
+          "accuracy": 0.0,
+          "autism": 1,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        }
+      },
+      "role": "sensitivity",
+      "sensitivity": 0.5945945945945946,
+      "specificity": 0.5
+    },
+    "raw_pca4_rbf_s2026": {
+      "above_chance_exact": {
+        "balanced_accuracy": 0.5472972972972974,
+        "one_sided_p": 0.2619735408765514,
+        "predicted_positive": 45,
+        "true_positives": 22
+      },
+      "auroc": 0.6028202115158637,
+      "auroc_95_stratified_bootstrap": [
+        0.47767332549941244,
+        0.7215041128084606
+      ],
+      "balanced_accuracy": 0.5472972972972974,
+      "balanced_accuracy_95_site_cluster_bootstrap": [
+        0.4541592261904762,
+        0.6946259547089065
+      ],
+      "balanced_accuracy_95_stratified_bootstrap": [
+        0.4415393654524089,
+        0.6556991774383079
+      ],
+      "calibration": null,
+      "per_site": {
+        "CALTECH": {
+          "accuracy": 1.0,
+          "autism": 0,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 2,
+          "control_correct": 2,
+          "n": 2
+        },
+        "KKI": {
+          "accuracy": 0.35714285714285715,
+          "autism": 8,
+          "autism_correct": 8,
+          "balanced_accuracy": 0.55,
+          "control": 20,
+          "control_correct": 2,
+          "n": 28
+        },
+        "MAX_MUN": {
+          "accuracy": 0.3333333333333333,
+          "autism": 2,
+          "autism_correct": 1,
+          "balanced_accuracy": 0.25,
+          "control": 1,
+          "control_correct": 0,
+          "n": 3
+        },
+        "OLIN": {
+          "accuracy": 0.5294117647058824,
+          "autism": 11,
+          "autism_correct": 5,
+          "balanced_accuracy": 0.5606060606060606,
+          "control": 6,
+          "control_correct": 4,
+          "n": 17
+        },
+        "PITT": {
+          "accuracy": 0.6363636363636364,
+          "autism": 7,
+          "autism_correct": 3,
+          "balanced_accuracy": 0.7142857142857143,
+          "control": 4,
+          "control_correct": 4,
+          "n": 11
+        },
+        "SBL": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        },
+        "SDSU": {
+          "accuracy": 0.75,
+          "autism": 7,
+          "autism_correct": 4,
+          "balanced_accuracy": 0.7087912087912087,
+          "control": 13,
+          "control_correct": 11,
+          "n": 20
+        },
+        "STANFORD": {
+          "accuracy": 0.0,
+          "autism": 1,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        }
+      },
+      "role": "sensitivity",
+      "sensitivity": 0.5945945945945946,
+      "specificity": 0.5
+    },
+    "raw_pca4_rbf_s42": {
+      "above_chance_exact": {
+        "balanced_accuracy": 0.5472972972972974,
+        "one_sided_p": 0.2619735408765514,
+        "predicted_positive": 45,
+        "true_positives": 22
+      },
+      "auroc": 0.6028202115158637,
+      "auroc_95_stratified_bootstrap": [
+        0.47767332549941244,
+        0.7215041128084606
+      ],
+      "balanced_accuracy": 0.5472972972972974,
+      "balanced_accuracy_95_site_cluster_bootstrap": [
+        0.4541592261904762,
+        0.6946259547089065
+      ],
+      "balanced_accuracy_95_stratified_bootstrap": [
+        0.4415393654524089,
+        0.6556991774383079
+      ],
+      "calibration": null,
+      "per_site": {
+        "CALTECH": {
+          "accuracy": 1.0,
+          "autism": 0,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 2,
+          "control_correct": 2,
+          "n": 2
+        },
+        "KKI": {
+          "accuracy": 0.35714285714285715,
+          "autism": 8,
+          "autism_correct": 8,
+          "balanced_accuracy": 0.55,
+          "control": 20,
+          "control_correct": 2,
+          "n": 28
+        },
+        "MAX_MUN": {
+          "accuracy": 0.3333333333333333,
+          "autism": 2,
+          "autism_correct": 1,
+          "balanced_accuracy": 0.25,
+          "control": 1,
+          "control_correct": 0,
+          "n": 3
+        },
+        "OLIN": {
+          "accuracy": 0.5294117647058824,
+          "autism": 11,
+          "autism_correct": 5,
+          "balanced_accuracy": 0.5606060606060606,
+          "control": 6,
+          "control_correct": 4,
+          "n": 17
+        },
+        "PITT": {
+          "accuracy": 0.6363636363636364,
+          "autism": 7,
+          "autism_correct": 3,
+          "balanced_accuracy": 0.7142857142857143,
+          "control": 4,
+          "control_correct": 4,
+          "n": 11
+        },
+        "SBL": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        },
+        "SDSU": {
+          "accuracy": 0.75,
+          "autism": 7,
+          "autism_correct": 4,
+          "balanced_accuracy": 0.7087912087912087,
+          "control": 13,
+          "control_correct": 11,
+          "n": 20
+        },
+        "STANFORD": {
+          "accuracy": 0.0,
+          "autism": 1,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        }
+      },
+      "role": "key_secondary",
+      "sensitivity": 0.5945945945945946,
+      "specificity": 0.5
+    },
+    "residual_full_edge_logistic": {
+      "above_chance_exact": {
+        "balanced_accuracy": 0.6098707403055229,
+        "one_sided_p": 0.03737542796965121,
+        "predicted_positive": 37,
+        "true_positives": 21
+      },
+      "auroc": 0.68213866039953,
+      "auroc_95_stratified_bootstrap": [
+        0.5628672150411281,
+        0.7943595769682726
+      ],
+      "balanced_accuracy": 0.6098707403055229,
+      "balanced_accuracy_95_site_cluster_bootstrap": [
+        0.4893478260869567,
+        0.6931729938408365
+      ],
+      "balanced_accuracy_95_stratified_bootstrap": [
+        0.504406580493537,
+        0.7153349001175089
+      ],
+      "calibration": {
+        "brier": 0.23856090072497244,
+        "calibration_in_the_large": -0.09404103356457831,
+        "calibration_slope": 0.4387593774663298,
+        "mean_predicted": 0.46180591846913427,
+        "observed_prevalence": 0.4457831325301205
+      },
+      "per_site": {
+        "CALTECH": {
+          "accuracy": 0.5,
+          "autism": 0,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 2,
+          "control_correct": 1,
+          "n": 2
+        },
+        "KKI": {
+          "accuracy": 0.6071428571428571,
+          "autism": 8,
+          "autism_correct": 6,
+          "balanced_accuracy": 0.65,
+          "control": 20,
+          "control_correct": 11,
+          "n": 28
+        },
+        "MAX_MUN": {
+          "accuracy": 0.0,
+          "autism": 2,
+          "autism_correct": 0,
+          "balanced_accuracy": 0.0,
+          "control": 1,
+          "control_correct": 0,
+          "n": 3
+        },
+        "OLIN": {
+          "accuracy": 0.5294117647058824,
+          "autism": 11,
+          "autism_correct": 6,
+          "balanced_accuracy": 0.5227272727272727,
+          "control": 6,
+          "control_correct": 3,
+          "n": 17
+        },
+        "PITT": {
+          "accuracy": 0.7272727272727273,
+          "autism": 7,
+          "autism_correct": 4,
+          "balanced_accuracy": 0.7857142857142857,
+          "control": 4,
+          "control_correct": 4,
+          "n": 11
+        },
+        "SBL": {
+          "accuracy": 1.0,
+          "autism": 1,
+          "autism_correct": 1,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        },
+        "SDSU": {
+          "accuracy": 0.75,
+          "autism": 7,
+          "autism_correct": 4,
+          "balanced_accuracy": 0.7087912087912087,
+          "control": 13,
+          "control_correct": 11,
+          "n": 20
+        },
+        "STANFORD": {
+          "accuracy": 0.0,
+          "autism": 1,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        }
+      },
+      "role": "secondary",
+      "sensitivity": 0.5675675675675675,
+      "specificity": 0.6521739130434783
+    },
+    "residual_pca4_logistic_s42": {
+      "above_chance_exact": {
+        "balanced_accuracy": 0.5963572267920094,
+        "one_sided_p": 0.06191998371087325,
+        "predicted_positive": 36,
+        "true_positives": 20
+      },
+      "auroc": 0.663337250293772,
+      "auroc_95_stratified_bootstrap": [
+        0.5423031727379554,
+        0.7790834312573442
+      ],
+      "balanced_accuracy": 0.5963572267920094,
+      "balanced_accuracy_95_site_cluster_bootstrap": [
+        0.5031891025641025,
+        0.6980286738351255
+      ],
+      "balanced_accuracy_95_stratified_bootstrap": [
+        0.49324324324324326,
+        0.7021151586368978
+      ],
+      "calibration": {
+        "brier": 0.22877809170553323,
+        "calibration_in_the_large": -0.1784522811425084,
+        "calibration_slope": 1.315889963520845,
+        "mean_predicted": 0.48785427993488734,
+        "observed_prevalence": 0.4457831325301205
+      },
+      "per_site": {
+        "CALTECH": {
+          "accuracy": 1.0,
+          "autism": 0,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 2,
+          "control_correct": 2,
+          "n": 2
+        },
+        "KKI": {
+          "accuracy": 0.5357142857142857,
+          "autism": 8,
+          "autism_correct": 6,
+          "balanced_accuracy": 0.6,
+          "control": 20,
+          "control_correct": 9,
+          "n": 28
+        },
+        "MAX_MUN": {
+          "accuracy": 0.3333333333333333,
+          "autism": 2,
+          "autism_correct": 1,
+          "balanced_accuracy": 0.25,
+          "control": 1,
+          "control_correct": 0,
+          "n": 3
+        },
+        "OLIN": {
+          "accuracy": 0.5294117647058824,
+          "autism": 11,
+          "autism_correct": 6,
+          "balanced_accuracy": 0.5227272727272727,
+          "control": 6,
+          "control_correct": 3,
+          "n": 17
+        },
+        "PITT": {
+          "accuracy": 0.6363636363636364,
+          "autism": 7,
+          "autism_correct": 3,
+          "balanced_accuracy": 0.7142857142857143,
+          "control": 4,
+          "control_correct": 4,
+          "n": 11
+        },
+        "SBL": {
+          "accuracy": 0.0,
+          "autism": 1,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        },
+        "SDSU": {
+          "accuracy": 0.8,
+          "autism": 7,
+          "autism_correct": 4,
+          "balanced_accuracy": 0.7472527472527473,
+          "control": 13,
+          "control_correct": 12,
+          "n": 20
+        },
+        "STANFORD": {
+          "accuracy": 0.0,
+          "autism": 1,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        }
+      },
+      "role": "secondary",
+      "sensitivity": 0.5405405405405406,
+      "specificity": 0.6521739130434783
+    },
+    "residual_pca4_quantum_s42": {
+      "above_chance_exact": {
+        "balanced_accuracy": 0.6289659224441833,
+        "one_sided_p": 0.015220518327335368,
+        "predicted_positive": 33,
+        "true_positives": 20
+      },
+      "auroc": 0.6739130434782609,
+      "auroc_95_stratified_bootstrap": [
+        0.5564042303172738,
+        0.7884841363102233
+      ],
+      "balanced_accuracy": 0.6289659224441833,
+      "balanced_accuracy_95_site_cluster_bootstrap": [
+        0.5348398692810458,
+        0.6730159247428448
+      ],
+      "balanced_accuracy_95_stratified_bootstrap": [
+        0.5258519388954171,
+        0.7294359576968272
+      ],
+      "calibration": null,
+      "per_site": {
+        "CALTECH": {
+          "accuracy": 0.5,
+          "autism": 0,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 2,
+          "control_correct": 1,
+          "n": 2
+        },
+        "KKI": {
+          "accuracy": 0.6785714285714286,
+          "autism": 8,
+          "autism_correct": 6,
+          "balanced_accuracy": 0.7,
+          "control": 20,
+          "control_correct": 13,
+          "n": 28
+        },
+        "MAX_MUN": {
+          "accuracy": 0.3333333333333333,
+          "autism": 2,
+          "autism_correct": 1,
+          "balanced_accuracy": 0.25,
+          "control": 1,
+          "control_correct": 0,
+          "n": 3
+        },
+        "OLIN": {
+          "accuracy": 0.5882352941176471,
+          "autism": 11,
+          "autism_correct": 6,
+          "balanced_accuracy": 0.606060606060606,
+          "control": 6,
+          "control_correct": 4,
+          "n": 17
+        },
+        "PITT": {
+          "accuracy": 0.6363636363636364,
+          "autism": 7,
+          "autism_correct": 3,
+          "balanced_accuracy": 0.7142857142857143,
+          "control": 4,
+          "control_correct": 4,
+          "n": 11
+        },
+        "SBL": {
+          "accuracy": 0.0,
+          "autism": 1,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        },
+        "SDSU": {
+          "accuracy": 0.75,
+          "autism": 7,
+          "autism_correct": 4,
+          "balanced_accuracy": 0.7087912087912087,
+          "control": 13,
+          "control_correct": 11,
+          "n": 20
+        },
+        "STANFORD": {
+          "accuracy": 0.0,
+          "autism": 1,
+          "autism_correct": 0,
+          "balanced_accuracy": null,
+          "control": 0,
+          "control_correct": 0,
+          "n": 1
+        }
+      },
+      "role": "secondary",
+      "sensitivity": 0.5405405405405406,
+      "specificity": 0.717391304347826
+    }
+  }
+}

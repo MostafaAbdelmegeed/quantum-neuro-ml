@@ -12,7 +12,7 @@ from sklearn.utils.validation import check_is_fitted
 
 
 @lru_cache(maxsize=32)
-def _circuit(wires: int, depth: int):
+def _circuit(wires: int, depth: int, entangle: bool = True):
     device = qml.device("default.qubit", wires=wires, shots=None)
 
     @qml.qnode(device, interface="numpy")
@@ -22,28 +22,29 @@ def _circuit(wires: int, depth: int):
                 qml.Hadamard(wires=wire)
             for wire in range(wires):
                 qml.RY(angles[wire], wires=wire)
-            for wire in range(wires - 1):
+            for wire in range(wires - 1 if entangle else 0):
                 qml.IsingZZ(angles[wire] * angles[wire + 1] / np.pi, wires=[wire, wire + 1])
         return qml.state()
     return state
 
 
 @lru_cache(maxsize=50_000)
-def _cached_state(wires: int, depth: int, angles: tuple[float, ...]) -> np.ndarray:
-    state = np.asarray(_circuit(wires, depth)(np.array(angles)), dtype=np.complex128)
+def _cached_state(wires: int, depth: int, angles: tuple[float, ...], entangle: bool = True) -> np.ndarray:
+    state = np.asarray(_circuit(wires, depth, entangle)(np.array(angles)), dtype=np.complex128)
     if not np.isfinite(state).all() or not np.isclose(np.vdot(state, state).real, 1, atol=1e-10, rtol=0):
         raise ValueError("Quantum simulator returned an invalid state")
     state.setflags(write=False)
     return state
 
 
-def feature_states(X: np.ndarray, depth: int = 1) -> np.ndarray:
+def feature_states(X: np.ndarray, depth: int = 1, entangle: bool = True) -> np.ndarray:
+    """Return feature-map states; ``entangle=False`` drops the IsingZZ layers (product-state ablation)."""
     values = np.asarray(X, dtype=np.float64)
     if values.ndim != 2 or not 1 <= values.shape[1] <= 8 or not np.isfinite(values).all():
         raise ValueError("Expected finite coordinates for 1-8 qubits")
     if depth not in (1, 2) or np.any(np.abs(values) > np.pi + 1e-12):
         raise ValueError("Unsupported depth or coordinates outside [-pi, pi]")
-    return np.stack([_cached_state(values.shape[1], depth, tuple(row)) for row in values])
+    return np.stack([_cached_state(values.shape[1], depth, tuple(row), bool(entangle)) for row in values])
 
 
 def fidelity_matrix(first: np.ndarray, second: np.ndarray) -> np.ndarray:
@@ -59,14 +60,15 @@ def state_cache_statistics() -> dict[str, int]:
 class FidelityKernelSVC(ClassifierMixin, BaseEstimator):
     """Angle-feature fidelity SVM; preprocessing belongs in the outer pipeline."""
 
-    def __init__(self, C: float = 1.0, depth: int = 1):
+    def __init__(self, C: float = 1.0, depth: int = 1, entangle: bool = True):
         self.C = C
         self.depth = depth
+        self.entangle = entangle
 
     def fit(self, X, y):
         values = np.asarray(X, dtype=np.float64)
         self.n_features_in_ = values.shape[1]
-        self.training_states_ = feature_states(values, self.depth)
+        self.training_states_ = feature_states(values, self.depth, self.entangle)
         kernel = fidelity_matrix(self.training_states_, self.training_states_)
         if not np.allclose(kernel, kernel.T, atol=1e-10, rtol=0) or not np.allclose(np.diag(kernel), 1, atol=1e-10, rtol=0):
             raise ValueError("Fidelity training kernel is not symmetric with unit diagonal")
@@ -77,7 +79,7 @@ class FidelityKernelSVC(ClassifierMixin, BaseEstimator):
         self.classes_ = self.model_.classes_
         off_diagonal = kernel[~np.eye(len(kernel), dtype=bool)]
         self.diagnostics_ = {
-            "qubits": self.n_features_in_, "depth": self.depth, "shots": None, "device": "default.qubit",
+            "qubits": self.n_features_in_, "depth": self.depth, "entangle": bool(self.entangle), "shots": None, "device": "default.qubit",
             "pennylane_version": qml.__version__, "minimum_training_eigenvalue": minimum_eigenvalue,
             "refit_training_state_vectors": len(values), "training_kernel_entries": int(kernel.size),
             "off_diagonal_kernel_mean": float(off_diagonal.mean()),
@@ -90,7 +92,7 @@ class FidelityKernelSVC(ClassifierMixin, BaseEstimator):
         values = np.asarray(X, dtype=np.float64)
         if values.ndim != 2 or values.shape[1] != self.n_features_in_:
             raise ValueError("Quantum classifier input dimension changed")
-        return fidelity_matrix(feature_states(values, self.depth), self.training_states_)
+        return fidelity_matrix(feature_states(values, self.depth, self.entangle), self.training_states_)
 
     def predict(self, X):
         return self.model_.predict(self._kernel(X))

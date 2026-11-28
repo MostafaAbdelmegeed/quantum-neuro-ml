@@ -54,3 +54,13 @@ def test_quantum_classifier_predicts_and_rejects_changed_dimension():
     assert model.diagnostics_["qubits"] == 2
     with pytest.raises(ValueError, match="dimension changed"):
         model.predict(np.zeros((2, 3)))
+
+
+def test_product_state_ablation_matches_cosine_product_closed_form():
+    rng = np.random.default_rng(8)
+    first, second = rng.uniform(-np.pi, np.pi, (5, 4)), rng.uniform(-np.pi, np.pi, (6, 4))
+    actual = fidelity_matrix(feature_states(first, 1, entangle=False), feature_states(second, 1, entangle=False))
+    expected = np.prod(np.cos((first[:, None, :] - second[None, :, :]) / 2) ** 2, axis=2)
+    np.testing.assert_allclose(actual, expected, atol=1e-10)
+    entangled = fidelity_matrix(feature_states(first, 1), feature_states(second, 1))
+    assert not np.allclose(actual, entangled)
