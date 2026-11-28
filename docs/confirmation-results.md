@@ -18,7 +18,7 @@ Because H1 did not reach a positive outcome, the fixed sequence stopped and the 
 | Dataset receipt | `72af853` | The validated confirmation set, built after the lock |
 | Single scoring run | 2026-11-27 | Predictions and the pre-specified analysis |
 
-The lock reproduced the pre-freeze dry run exactly, including every selected hyperparameter and inner-CV score. The audit loaded each locked model file, re-predicted all 1,411 prediction rows (17 models × 83 participants) and recomputed every balanced accuracy, AUROC and exact p-value with separate code. It passed. It does not recompute the bootstrap intervals or the shot-noise draws.
+The lock reproduced the pre-freeze dry run exactly, including every selected hyperparameter and inner-CV score. The audit loaded each locked model file, re-predicted all 1,411 prediction rows (17 models × 83 participants) and recomputed every balanced accuracy, AUROC and exact p-value with separate code. It passed. It does not recompute the bootstrap intervals or the shot-noise draws, and it copies the hypothesis outcomes from the score report instead of re-deriving them. Applying the H1 rule by hand to the published numbers gives the same outcome: p = 0.042 is above 0.025, and the interval's upper bound of 0.734 is above the 0.60 floor.
 
 ## Confirmation set
 
@@ -84,7 +84,7 @@ Pooled balanced accuracy and AUROC; the development column is pooled out-of-fold
 | Residualized full-edge logistic | 0.653 / 0.699 | 0.610 / 0.682 |
 | Covariates only | 0.581 / 0.653 | 0.566 / 0.581 |
 
-The full-edge model lost about 8 points of balanced accuracy and 0.07 AUROC, close to the 0.08 AUROC drop a blinded autism challenge saw on a new site. The quantum kernel moved the other way. Its development pooled lead over matched logistic was +2.0 points. Here it is +9.8, with an interval that still includes zero. In the lock-time inner cross-validation on development data, the same kernel ranked last of the PCA4 arms (0.578 against 0.591 to 0.615). With 83 participants and intervals about 20 points wide, the reversal is compatible with noise in either direction.
+The full-edge model lost about 8 points of balanced accuracy and 0.07 AUROC, close to the 0.08 AUROC drop a blinded autism challenge saw on a new site. The quantum kernel moved the other way. Its development pooled lead over matched logistic was +2.0 points. Here it is +9.8, with an interval that still includes zero. In the lock-time inner cross-validation on development data, the same kernel ranked last of the six raw PCA4 arms (0.578 against 0.586 to 0.615 for logistic, RBF, Laplacian, forest and the product-state ablation). With 83 participants and intervals about 20 points wide, the reversal is compatible with noise in either direction.
 
 ## What the controls show
 
@@ -126,6 +126,19 @@ There were no deviations from the analysis plan. Three things the protocol did n
 1. OHSU's 78-timepoint scans fell under the frozen minimum, removing a whole site and 18 participants.
 2. The PCA seed sensitivity arms duplicated the seed-42 models exactly.
 3. The PCA4 logistic calibration slope is not interpretable, because its probabilities barely move from 0.5.
+
+## Review after scoring
+
+A code review after the scoring run found six weaknesses in the v1 tooling. The code stays as it ran, so that it matches the published receipts, and none of the six changed a prediction or a metric in this run.
+
+1. The audit copies the hypothesis outcomes instead of re-deriving them. The H1 rule is applied by hand in the section on what was frozen.
+2. The best-classical rule uses a built-in list of model families instead of the configuration's list. The two lists are identical in v1.
+3. Scoring does not check the hash of the development file. The local score receipt records the same development file hash as the lock receipt (`65e42433…`).
+4. The confirmation covariates are not range-checked. All 83 are valid: age 8.2 to 56.2 years, sex codes 1 and 2, mean FD at most 0.199 mm.
+5. Validation accepts some malformed hypothesis lists. The v1 list is well formed.
+6. The lock counts convergence warnings but discards any other warnings, so this run cannot show whether one occurred.
+
+SBL and STANFORD have one participant each, so their per-site rows show one person's model result. The protocol pre-specified per-site correct counts, ABIDE diagnoses are already public, and no participant IDs are published, so the rows stay. A v2 protocol should fix the six items above and suppress per-site results for groups with fewer than five participants.
 
 ## Interpretation
 
