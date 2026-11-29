@@ -32,18 +32,18 @@ The short version is that a 4-qubit quantum kernel competes with classical model
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 320, "nodeSpacing": 30, "rankSpacing": 40}}}%%
-flowchart LR
+flowchart TB
     subgraph S1["1. Cross-site benchmark"]
-        direction TB
+        direction LR
         A["ABIDE I, PCP C-PAC, CC200 atlas<br/>432 participants, 7 acquisition groups"] --> B["Matched representations<br/>full edges, PCA, graph, edge groups"]
         B --> C["Classical and quantum models<br/>leave one acquisition group out"]
     end
     subgraph S2["2. Held-out confirmation"]
-        direction TB
+        direction LR
         D["17 models locked<br/>on the development cohort"] --> E["Scored once on 83 participants<br/>from held-out sites"]
     end
     subgraph S3["3. Hardware run"]
-        direction TB
+        direction LR
         F["Locked 4-qubit kernel<br/>26,809 kernel entries"] --> G["ibm_kingston, 20 parallel chains<br/>1,000 shots, 372 quantum seconds"]
     end
     S1 -- "protocol frozen" --> S2
