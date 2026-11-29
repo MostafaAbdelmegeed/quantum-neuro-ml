@@ -12,7 +12,7 @@ The [results report](overnight-results.md) describes the completed cross-site be
 | Sensitivity and verification | [Seed protocol](seed-sensitivity-protocol.md), [stability review](stability-review.md), [artifact audit](results/artifact-audit.json) |
 | Public results | [Complete report](overnight-results.md), [sanitized aggregate](results/aggregate.json), [figures](figures/) |
 | Held-out confirmation | [Frozen protocol](confirmation-protocol.md), [results](confirmation-results.md), [literature review](../research/2026-11-27-confirmation-study/report.md), [lock](results/confirmation-lock.json), [result](results/confirmation-result.json) and [audit](results/confirmation-audit.json) receipts |
-| IBM Quantum hardware run | [Frozen protocol](hardware-protocol.md) and [dry-run predictions](results/hardware-dry-run-analysis.json) |
+| IBM Quantum hardware run | [Frozen protocol](hardware-protocol.md), [results](hardware-results.md), [dry-run predictions](results/hardware-dry-run-analysis.json), [pilot](results/hardware-pilot.json), [run](results/hardware-run.json) and [analysis](results/hardware-analysis.json) receipts |
 | External validation | [ABIDE II readiness](external-validation-readiness.md) |
 | Research history | [Project log](project-log.md), [quantum project comparison](quantum-portfolio-research.md) |
 
