@@ -1,0 +1,65 @@
+{
+  "version": "hardware-v1",
+  "purpose": "Measure the locked 4-qubit fidelity kernel's test entries on IBM Quantum hardware and score the locked SVM with them",
+  "source": {
+    "confirmation_protocol": "config/confirmation-v1.json",
+    "confirmation_protocol_canonical_sha256": "c9111aff2c158fbd37bbf2e10c17c8ff3aae4681a21a5ad9e5b1e02281042a78",
+    "lock_dir": "results/confirmation-lock-v1",
+    "lock_report_sha256": "1411c747222a99c08142bd7fad28f8a2ebdd93d5cdb2b406deb5f2a4d9f2486d",
+    "model": "raw_pca4_quantum_s42",
+    "model_sha256": "8dcb8bea4c1aaa61770b144df9be64c466a3e8558caf494cd3e0e3e5fc3bf2f1",
+    "confirmation_dataset": "data/cohort/confirmation-v1/connectivity.npz",
+    "confirmation_dataset_sha256": "0e074472af725fdcc1fd4f6df84d73a6fc72df0add73dc1256d7b71c4b0e5f79",
+    "development_dataset": "data/cohort/v1-verified/connectivity.npz"
+  },
+  "circuit": {
+    "qubits": 4,
+    "depth": 1,
+    "entangle": true,
+    "estimator": "compute-uncompute: U(x), barrier, inverse of U(x'), measure; kernel entry = probability of 0000",
+    "optimization_level": 1,
+    "seed_transpiler": 20261129
+  },
+  "device": {
+    "channel": "ibm_quantum_platform",
+    "instance": "open-instance",
+    "candidates": ["ibm_kingston", "ibm_fez", "ibm_marrakesh"],
+    "selection": "lowest median CZ error over all device edges at pilot time, among operational candidates; ties by list order",
+    "max_cz_error": 0.01,
+    "max_readout_error": 0.05,
+    "max_blocks": 24,
+    "min_blocks": 12,
+    "block_rule": "greedy over 4-qubit chains by 4*depth*sum(CZ error) + sum(readout error); no shared or adjacent qubits between blocks",
+    "sampler_options": "backend default repetition delay; dynamical decoupling, gate twirling and measurement twirling off"
+  },
+  "slots": {
+    "contents": "every test-by-support-vector kernel entry once; one self circuit per test participant and per support vector; leftover slots hold extra self circuits of random points",
+    "assignment_seed": 20261129,
+    "pilot_seed": 20261128
+  },
+  "budget": {
+    "window_seconds": 600,
+    "pilot": {
+      "jobs": [{"circuits": 20, "shots": 500}, {"circuits": 80, "shots": 500}],
+      "max_seconds_per_job": 60
+    },
+    "shot_options": [500, 1000, 2000, 4000],
+    "main_limit_seconds": 420,
+    "reserve_seconds": 60,
+    "circuits_per_job": 250,
+    "max_execution_time_factor": 1.5,
+    "rule": "largest shot option whose predicted quantum seconds (pilot overhead per job + pilot rate * circuits * shots) is at most min(main_limit_seconds, remaining - reserve_seconds); no run if none fits"
+  },
+  "analysis": {
+    "primary_correction": "block_mean",
+    "secondary_corrections": ["none", "global_mean", "split"],
+    "fog_variance_margin": 1.25,
+    "bootstrap_replicates": 2000,
+    "fog_reference_replicates": 2000,
+    "ideal_reference_replicates": 10000,
+    "seed": 20261130,
+    "dry_run_shots": 1000,
+    "dry_run_check_circuits": 3,
+    "dry_run_check_shots": 4000
+  }
+}

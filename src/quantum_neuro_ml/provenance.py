@@ -8,7 +8,7 @@ import zipfile
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Iterator, Mapping
+from typing import Iterator, Mapping, Sequence
 
 
 def digest(path: Path) -> str:
@@ -28,7 +28,8 @@ def write_json(path: Path, value: object) -> None:
 class RunRecord:
     """One run's source snapshot, input receipts, and completion report."""
 
-    def __init__(self, output: Path, configuration: dict[str, object], inputs: Mapping[str, Path]):
+    def __init__(self, output: Path, configuration: dict[str, object], inputs: Mapping[str, Path],
+                 environment_files: Sequence[str] = ("pyproject.toml", "uv.lock")):
         self.output = output
         self.input_paths = dict(inputs)
         self.input_payloads = {name: path.read_bytes() for name, path in self.input_paths.items()}
@@ -36,7 +37,7 @@ class RunRecord:
         self.root = self.package.parent.parent
         self.source_paths = {p.relative_to(self.package).as_posix(): p for p in self.package.rglob("*.py")}
         self.source_hashes = {name: digest(path) for name, path in sorted(self.source_paths.items())}
-        self.environment_paths = {name: self.root / name for name in ("pyproject.toml", "uv.lock") if (self.root / name).is_file()}
+        self.environment_paths = {name: self.root / name for name in environment_files if (self.root / name).is_file()}
         self.environment_hashes = {name: digest(path) for name, path in self.environment_paths.items()}
         encoded = json.dumps(configuration, sort_keys=True, separators=(",", ":"), allow_nan=False)
         configuration = json.loads(encoded)
@@ -106,8 +107,9 @@ class RunRecord:
 
 
 @contextmanager
-def recorded_run(output: Path, configuration: dict[str, object], inputs: Mapping[str, Path]) -> Iterator[RunRecord]:
-    run = RunRecord(output, configuration, inputs)
+def recorded_run(output: Path, configuration: dict[str, object], inputs: Mapping[str, Path],
+                 environment_files: Sequence[str] = ("pyproject.toml", "uv.lock")) -> Iterator[RunRecord]:
+    run = RunRecord(output, configuration, inputs, environment_files)
     try:
         yield run
         if run.record["state"] != "complete":
