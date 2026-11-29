@@ -2,7 +2,7 @@
 
 **A cross-site benchmark of classical and quantum machine learning for functional brain connectivity.**
 
-[Results report](docs/overnight-results.md) · [Held-out confirmation](docs/confirmation-results.md) · [Study protocol](docs/research-protocol.md) · [Reproduction guide](docs/reproduction.md) · [Data card](docs/data-card.md) · [Artifact audit](docs/results/artifact-audit.json)
+[Results report](docs/overnight-results.md) · [Held-out confirmation](docs/confirmation-results.md) · [IBM Quantum run](docs/hardware-results.md) · [Study protocol](docs/research-protocol.md) · [Reproduction guide](docs/reproduction.md) · [Data card](docs/data-card.md) · [Artifact audit](docs/results/artifact-audit.json)
 
 Do quantum feature maps or trainable quantum readouts improve classification when the test data come from an unseen acquisition group? This study compares them with classical models on the same folds and representations, using a screened ABIDE I resting-state fMRI cohort.
 
@@ -57,6 +57,12 @@ After the benchmark, 17 models were locked and scored once on ABIDE I participan
 
 The primary hypothesis was inconclusive: exact one-sided p = 0.042 against a pre-set 0.025, with a conservative 95% interval of 50.4% to 73.4%. The fixed testing sequence therefore stopped before the quantum comparisons. The quantum kernel scored highest, but its entanglement-free classical version came within 1.6 points, and finite-shot estimation erased its lead (60.4% at 10,000 shots). The [results note](docs/confirmation-results.md) has every arm, the controls and the audit.
 
+## IBM Quantum hardware run
+
+The locked 4-qubit kernel was then measured on `ibm_kingston`, a 156-qubit IBM Heron processor, for all 26,809 entries its SVM needs on the 83 held-out participants. Twenty 4-qubit chains ran side by side, and the full run took 1,361 circuits at 1,000 shots and 372 quantum seconds of the free plan. The [protocol](docs/hardware-protocol.md) and a simulator dry run were pushed before any quantum time was used.
+
+The device noise was not the uniform depolarizing fog that standard kernel corrections assume. After correction, kernel entries carried 4.3 times the error fog and sampling would produce, mostly extra probability on the all-zero outcome. That error did not reach the predictions: 22 of 83 differed from the exact kernel's, within the 17 to 32 that sampling alone moves on a noiseless device. Balanced accuracy fell to about 51%, inside the 47% to 65% range that 1,000 shots give without any device noise. The [results note](docs/hardware-results.md) has the outcomes, the costs and the comparison with the dry run.
+
 ## Run and reproduce
 
 Use Python 3.11 and [uv](https://docs.astral.sh/uv/getting-started/installation/). The lockfile records dependency versions. The complete test suite includes the graph and quantum extras:
@@ -87,6 +93,7 @@ The original classical reference was independently rerun: all 1,296 prediction r
 |---|---|
 | [`src/quantum_neuro_ml/`](src/quantum_neuro_ml/) | Data pipeline, representations, classical models and quantum comparisons |
 | [`config/`](config/) | Frozen cohort and experiment configurations |
+| [`hardware/`](hardware/) | Separate Qiskit environment for the IBM Quantum stages |
 | [`scripts/`](scripts/) | Follow-up experiments, audits and public figure generation |
 | [`tests/`](tests/) | Data, fold isolation, numerical and artifact checks |
 | [`docs/`](docs/README.md) | Protocols, methods, results and research decisions |
@@ -97,7 +104,7 @@ The original classical reference was independently rerun: all 1,296 prediction r
 
 ## Current status and companion project
 
-The primary benchmark, bounded follow-ups and a locked held-out confirmation are complete. Validation on an independent cohort remains unresolved: an ABIDE II metadata inventory found 1,007 candidates across 16 readable collection tables, but the available tables lack the quality fields required by the primary policy. There is no ABIDE II model score. The [readiness note](docs/external-validation-readiness.md) explains what is missing.
+The primary benchmark, bounded follow-ups, a locked held-out confirmation and a hardware run of the locked quantum kernel are complete. Validation on an independent cohort remains unresolved: an ABIDE II metadata inventory found 1,007 candidates across 16 readable collection tables, but the available tables lack the quality fields required by the primary policy. There is no ABIDE II model score. The [readiness note](docs/external-validation-readiness.md) explains what is missing.
 
 The next portfolio study, **[Quantum generative learning](https://github.com/MostafaAbdelmegeed/quantum-generative-learning)**, studies classical training of IQP generators, Qiskit sampling and connectivity/noise tradeoffs. It is a separate project with synthetic data and its own protocols. The [research comparison](docs/quantum-portfolio-research.md) records why that direction was selected.
 
