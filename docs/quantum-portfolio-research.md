@@ -1,4 +1,4 @@
-# Quantum portfolio project candidates
+# Follow-on quantum project candidates
 
 Research checked on 23 October 2026. The aim is a portfolio of reproducible quantum ML and Qiskit projects. A useful result can be a careful reproduction, a better implementation, an informative comparison, or a measured failure mode. Quantum advantage is a separate claim and is not an acceptance criterion.
 

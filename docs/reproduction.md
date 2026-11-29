@@ -91,3 +91,14 @@ uv run --no-project --python 3.11 --with matplotlib==3.11.2 python scripts/plot_
 The plotting command checks that every model report it exports appears in the passed audit. It writes aggregate scores and model settings to `docs/results/aggregate.json` and figures to `docs/figures/`. The module-stability summary is recorded separately in `docs/results/covariation-stability.json`. It exports no participant rows. Three-seed intervals average seeds within site before site resampling; seed ranges are labelled separately from confidence intervals.
 
 The public aggregate links to its audit and plotting source by SHA-256. `.gitattributes` preserves those files' original bytes so checkout line-ending conversion cannot break the references. `tests/test_public_artifacts.py` checks these links without downloading participant data.
+
+## Confirmation and hardware stages
+
+The [confirmation results](confirmation-results.md#reproduce) and [hardware results](hardware-results.md#reproduce) list the commands for those stages. The hardware figures read only the public receipts in `docs/results`, so they can be redrawn without data or an IBM Quantum account:
+
+```bash
+uv run --no-project --python 3.11 --with matplotlib==3.11.2 python scripts/plot_hardware.py
+uv run --no-project --python 3.11 --with qiskit==2.6.1 --with matplotlib==3.11.2 --with pylatexenc==2.10 --with scipy --with joblib python scripts/plot_kernel_circuit.py
+```
+
+The circuit script checks that the drawn circuit is the same unitary as the template used on hardware before it saves the figure.

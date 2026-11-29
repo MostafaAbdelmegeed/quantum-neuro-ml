@@ -1,64 +1,22 @@
 # Project log
 
-## Purpose
+This log records why each decision was made and what each stage produced. Entries in the decision record are dated and appear in order.
 
-This log is the durable record of why decisions were made, what changed, and what comes next. Keep task execution in GitHub Issues and summarize only material outcomes here.
+## Scope
 
-## Project context
+The project tests hybrid quantum-classical machine learning on functional brain connectivity. Every quantum model is compared with classical models on the same inputs, folds and dimension, and negative and null results are reported with the same care as positive ones. It builds on earlier MSc research on graph neural networks for brain connectivity, published in two IEEE ISBI 2025 papers.
 
-This portfolio project is designed around Mostafa Abdelmegeed's existing strengths rather than as a generic introduction to quantum machine learning:
+## Status
 
-- Senior applied AI and machine-learning experience across research and production systems.
-- MSc research on brain-specific graph neural networks for Parkinson's and Alzheimer's disease classification using neuroimaging/connectivity data.
-- Two peer-reviewed IEEE ISBI 2025 publications on graph learning for functional brain connectivity.
-- Hands-on experience with self-supervised learning, medical imaging, distributed optimization, PyTorch, and reproducible ML systems.
+| Stage | Status | Record |
+|---|---|---|
+| Cohort and classical reference | Complete: 432 participants in seven acquisition groups | [Cohort audit](cohort-audit.md), [classical results](classical-results.md) |
+| Cross-site benchmark and follow-ups | Complete: the audit passed for 17 series, 161 settings and 69,552 held-out rows | [Results report](overnight-results.md) |
+| Held-out confirmation | Complete on 2026-11-27: the primary hypothesis was inconclusive | [Confirmation results](confirmation-results.md) |
+| IBM Quantum hardware run | Complete on 2026-11-29: noise beyond fog at the kernel level, decisions consistent with fog and shots | [Hardware results](hardware-results.md) |
+| ABIDE II external validation | Blocked: the available tables lack the quality fields the cohort policy requires | [Readiness note](external-validation-readiness.md) |
 
-The intended portfolio outcome is a rigorous hybrid quantum-classical graph-learning study. It should connect naturally to this background, include strong classical baselines, and document negative results and limitations as carefully as positive ones.
-
-## Admissions objective
-
-The project's ultimate purpose is to strengthen applications for graduate or serious non-degree programs in quantum machine learning, quantum computing, or closely aligned quantum information fields.
-
-- Primary target intake: Fall 2027.
-- Backup target intake: Fall 2028.
-- Preferred regions: Europe, the United States, and Canada; exceptional programs elsewhere remain in scope.
-- Funding preference: fully funded first, with partially funded options acceptable.
-- Program-search deliverable: 15 evidence-backed options grouped as ambitious, target, and lower-risk choices. These labels describe relative admissions risk, not guaranteed outcomes.
-
-The program search and the technical project will inform each other. Program prerequisites and research themes should shape the learning roadmap, while concrete project progress should strengthen the application narrative.
-
-## Current focus
-
-**Milestone 4 - Results and release**
-
-The screened 432-participant cohort, classical reference, nuisance controls, PCA quantum kernels, trainable readouts, seed repetitions, permutation check, bounded full graph comparison, frozen graph/readout comparison, and edge co-variation experiment are complete. The latest independent audit passed for 17 series, 161 settings, and 69,552 held-out prediction rows, in addition to the permutation artifacts. The sanitized aggregate and figures are in the [results note](overnight-results.md); ABIDE II remains a metadata-only inventory until compatible quality fields are available.
-
-### Completed
-
-- Established the project scope: hybrid quantum-classical machine learning for neuroimaging.
-- Defined the evaluation principle: quantum approaches must be assessed against matched classical baselines.
-- Created the public portfolio repository.
-- Selected ABIDE I with PCP C-PAC/CC200 ROI time-series derivatives as the primary dataset configuration.
-- Registered a cross-site evaluation protocol with classical feature, GNN, quantum-kernel, and variational-readout models.
-- Verified live access to the public metadata and a sample derivative file.
-- Added a reproducible manifest generator and leakage-resistant leave-one-site-out split utility.
-- Added automated tests for metadata parsing, URL safety, deterministic manifests, and site separation.
-- Added a small download-to-connectivity workflow with checksum verification and an offline mode.
-- Added participant-ID checks to catch site leakage even when file identifiers differ.
-- Froze cohort policy v1 and the first classical evaluation before training.
-- Documented dataset use terms and citation requirements.
-- Audited the cohort and validated 432 participants across seven acquisition groups.
-- Verified an identical offline rebuild of arrays, manifests, and exclusions.
-- Ran logistic regression, RBF SVM, and a dummy control using nested acquisition-group folds.
-- Verified all held-out predictions and metrics independently; all 38 automated tests pass.
-- Selected PennyLane with a local simulator for the planned quantum experiments; the dependency is not installed yet.
-
-### Next implementation tasks
-
-1. Specify demographic/motion-only controls and a nuisance-adjusted connectivity sensitivity experiment, fitting every adjustment inside training folds.
-2. Specify a wider SVM grid as a separate experiment because v1 selects the upper C boundary in six folds.
-3. Implement the classical graph encoder and shared 4-8 dimensional bottleneck with matched classical readouts.
-4. Add and validate the optional PennyLane environment, then freeze and run the first quantum-kernel comparison on the same representations and splits.
+Two questions remain open. The first is validation on ABIDE II once compatible quality fields are available. The second is a new hardware protocol that measures each chain's zero-outcome floor directly, with circuits whose ideal probability of 0000 is zero, and adds readout mitigation.
 
 ## Decision record
 

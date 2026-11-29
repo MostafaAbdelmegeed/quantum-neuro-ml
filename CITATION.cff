@@ -2,6 +2,13 @@ cff-version: 1.2.0
 message: "If you use this code or aggregate results, cite this repository, record the commit used, and cite the underlying datasets."
 type: software
 title: "Quantum Neuro ML: a cross-site classical and quantum connectivity benchmark"
+abstract: >-
+  A cross-site benchmark of classical and quantum machine learning on ABIDE I
+  resting-state functional connectivity (432 participants, leave-one-acquisition-group-out
+  evaluation), a locked confirmation on 83 participants from held-out sites, and a run of
+  the locked 4-qubit fidelity kernel on an IBM Quantum Heron processor. Protocols were
+  committed before each stage, and every quantum model is compared with matched classical
+  baselines.
 authors:
   - family-names: Abdelmegeed
     given-names: Mostafa
@@ -10,7 +17,11 @@ url: "https://github.com/MostafaAbdelmegeed/quantum-neuro-ml"
 license: Apache-2.0
 keywords:
   - quantum machine learning
+  - quantum kernels
+  - IBM Quantum
   - neuroimaging
   - functional connectivity
+  - ABIDE
   - cross-site evaluation
+  - pre-registration
   - reproducible research
