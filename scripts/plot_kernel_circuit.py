@@ -36,8 +36,8 @@ def _name(symbol: str, *indices: int) -> str:
 def display_circuit() -> tuple[QuantumCircuit, list, list, list, list]:
     x = [Parameter(_name("x", i)) for i in range(QUBITS)]
     y = [Parameter(_name("y", i)) for i in range(QUBITS)]
-    px = [Parameter(_name("φx", i, i + 1)) for i in range(QUBITS - 1)]
-    py = [Parameter(_name("φy", i, i + 1)) for i in range(QUBITS - 1)]
+    px = [Parameter(_name("φ", i, i + 1)) for i in range(QUBITS - 1)]
+    py = [Parameter(_name("ψ", i, i + 1)) for i in range(QUBITS - 1)]
     circuit = QuantumCircuit(QUBITS, QUBITS)
     circuit.h(range(QUBITS))
     for q in range(QUBITS):
@@ -81,7 +81,8 @@ def main() -> None:
     args = parser.parse_args()
     circuit, x, y, px, py = display_circuit()
     check(circuit, x, y, px, py)
-    figure = circuit.draw("mpl", style="clifford", fold=-1, plot_barriers=True, initial_state=True)
+    figure = circuit.draw("mpl", style={"name": "clifford", "fontsize": 17, "subfontsize": 14}, fold=-1,
+                          plot_barriers=True, initial_state=True)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for suffix in ("png", "svg"):
         figure.savefig(args.output_dir / f"kernel-circuit.{suffix}", dpi=200, bbox_inches="tight", facecolor="white",

@@ -31,15 +31,16 @@ The short version is that a 4-qubit quantum kernel competes with classical model
 ## Study design
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 320, "nodeSpacing": 30, "rankSpacing": 40}}}%%
 flowchart LR
     subgraph S1["1. Cross-site benchmark"]
         direction TB
-        A["ABIDE I, PCP C-PAC, CC200 atlas<br/>432 participants, 7 acquisition groups"] --> B["Matched representations<br/>full edges, PCA 4/6/8, graph, edge groups"]
+        A["ABIDE I, PCP C-PAC, CC200 atlas<br/>432 participants, 7 acquisition groups"] --> B["Matched representations<br/>full edges, PCA, graph, edge groups"]
         B --> C["Classical and quantum models<br/>leave one acquisition group out"]
     end
     subgraph S2["2. Held-out confirmation"]
         direction TB
-        D["17 models locked<br/>on the development cohort"] --> E["Scored once<br/>83 participants, held-out sites"]
+        D["17 models locked<br/>on the development cohort"] --> E["Scored once on 83 participants<br/>from held-out sites"]
     end
     subgraph S3["3. Hardware run"]
         direction TB
@@ -62,7 +63,7 @@ The cohort uses the ABIDE I PCP C-PAC filtered, no-global-signal-regression, CC2
 
 ## 1. Cross-site benchmark
 
-The quantum model is a fidelity kernel, $k(x, y) = |\langle 0 | U^\dagger(y)\, U(x) | 0 \rangle|^2$, where $U(x)$ encodes four PCA coordinates of a participant's connectivity as rotation angles on four qubits. It reached 64.6% mean site balanced accuracy over three PCA seeds, the best of the compressed models, while the logistic model on all connectivity edges reached 69.1%.
+The quantum model is a fidelity kernel, $k(x, y) = |\langle 0 | U^\dagger(y) U(x) | 0 \rangle|^2$, where $U(x)$ encodes four PCA coordinates of a participant's connectivity as rotation angles on four qubits. It reached 64.6% mean site balanced accuracy over three PCA seeds, the best of the compressed models, while the logistic model on all connectivity edges reached 69.1%.
 
 ![Matched classical and quantum kernels on four, six and eight PCA coordinates. The four-coordinate raw quantum kernel is strongest within that compressed comparison; the result changes with dimension and nuisance handling.](docs/figures/pca-comparison.png)
 
@@ -108,7 +109,7 @@ The locked kernel was then measured on `ibm_kingston` for all 26,809 test-by-sup
 
 ![The 4-qubit compute-uncompute circuit: Hadamard and RY(x) on each qubit, ZZ rotations along the chain, a barrier, the inverse map for the second participant, then measurement.](docs/figures/kernel-circuit.png)
 
-<sub>One kernel entry, with φx₀₁ = x₀x₁/π and likewise along the chain. Twenty such circuits ran side by side on disjoint qubit chains of the 156-qubit chip.</sub>
+<sub>One kernel entry, with φ₀₁ = x₀x₁/π for the first participant, ψ₀₁ = y₀y₁/π for the second, and likewise along the chain. Twenty such circuits ran side by side on disjoint qubit chains of the 156-qubit chip.</sub>
 
 Standard corrections treat device noise as depolarizing fog, $K_\text{dev} = \Lambda K + (1 - \Lambda)/16$, and estimate the survival $\Lambda$ from circuits that compare a point with itself. The [protocol](docs/hardware-protocol.md), a simulator dry run with predicted outcomes, and the timing pilot were each pushed before the next stage used quantum time.
 
