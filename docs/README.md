@@ -1,6 +1,6 @@
 # Study documentation
 
-The [results report](overnight-results.md) describes the completed cross-site benchmark, its exploratory follow-ups and the limits of the findings. The [reproduction guide](reproduction.md) gives the commands used for the frozen experiments.
+The study ran in three stages, and each has a protocol and a results note. The [results report](overnight-results.md) covers the cross-site benchmark and its follow-ups, the [confirmation results](confirmation-results.md) cover the locked models on held-out sites, and the [hardware results](hardware-results.md) cover the locked quantum kernel on IBM Quantum. The [reproduction guide](reproduction.md) gives the commands for the frozen experiments.
 
 | Topic | Documents |
 |---|---|
@@ -10,12 +10,12 @@ The [results report](overnight-results.md) describes the completed cross-site be
 | Learned representations | [Graph protocol](graph-protocol.md), [edge co-variation protocol](covariation-protocol.md) |
 | Trainable quantum readouts | [PCA readouts](variational-protocol.md), [graph readouts](graph-variational-protocol.md) |
 | Sensitivity and verification | [Seed protocol](seed-sensitivity-protocol.md), [stability review](stability-review.md), [artifact audit](results/artifact-audit.json) |
-| Public results | [Complete report](overnight-results.md), [sanitized aggregate](results/aggregate.json), [figures](figures/) |
+| Public results | [Complete report](overnight-results.md), [sanitized aggregate](results/aggregate.json), [figures](figures/) and the scripts that draw them in [`scripts/`](../scripts/) |
 | Held-out confirmation | [Frozen protocol](confirmation-protocol.md), [results](confirmation-results.md), [literature review](../research/2026-11-27-confirmation-study/report.md), [lock](results/confirmation-lock.json), [result](results/confirmation-result.json) and [audit](results/confirmation-audit.json) receipts |
-| IBM Quantum hardware run | [Frozen protocol](hardware-protocol.md), [results](hardware-results.md), [dry-run predictions](results/hardware-dry-run-analysis.json), [pilot](results/hardware-pilot.json), [run](results/hardware-run.json) and [analysis](results/hardware-analysis.json) receipts |
+| IBM Quantum hardware run | [Frozen protocol](hardware-protocol.md), [results](hardware-results.md), [dry-run predictions](results/hardware-dry-run-analysis.json), [pilot](results/hardware-pilot.json), [run](results/hardware-run.json), [analysis](results/hardware-analysis.json) and [noiseless reference](results/hardware-noiseless-reference.json) receipts |
 | External validation | [ABIDE II readiness](external-validation-readiness.md) |
-| Research history | [Project log](project-log.md), [quantum project comparison](quantum-portfolio-research.md) |
+| Research history | [Project log](project-log.md), [quantum software decision](quantum-stack.md), [connectivity smoke test](smoke-test.md), [follow-on project comparison](quantum-portfolio-research.md) |
 
 Participant-level inputs and predictions remain in ignored local directories. The public audit checks those local artifacts and exports aggregate verification results. Its presence does not mean the repository redistributes the underlying cohort.
 
-The separate [quantum generative learning project](https://github.com/MostafaAbdelmegeed/quantum-generative-learning) continues the portfolio with synthetic distributions and Qiskit circuits.
+The separate [quantum generative learning project](https://github.com/MostafaAbdelmegeed/quantum-generative-learning) is a companion study with synthetic distributions and Qiskit circuits.
